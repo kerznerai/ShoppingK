@@ -87,6 +87,8 @@ li.c{background:var(--yelbg)}
 .ed{display:grid;gap:8px;padding:4px 12px 12px}
 .ed input,.ed select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 12px}
 .ed .r{flex-wrap:wrap}.ed .r button{color:var(--link);font-weight:600;font-size:15px;padding-inline:10px}
+.o .nm{color:var(--soft)}.o .ck{visibility:hidden}.tg{display:inline-block;background:light-dark(#e3ecf7,#2a3c58);color:var(--link);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;margin-top:2px}
+.oc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.oc span{font-size:14px;color:var(--soft);margin-inline-end:4px}.oc button{border:1px solid var(--line);border-radius:12px;padding-inline:12px;font-size:15px;min-height:40px}.oc [aria-pressed=true]{background:var(--yel);color:#1b2b44;border-color:var(--yel);font-weight:700}
 .fl{animation:fl 1s}@keyframes fl{30%{background:var(--yel)}}
 .none{text-align:center;padding:52px 20px;color:var(--soft)}.none h2{font-size:22px;margin-bottom:6px}
 .bot{position:fixed;inset-inline:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;gap:8px;pointer-events:none}
@@ -200,7 +202,7 @@ async function sync(){
       for(const o of S.Q)apply(fresh,{...o});
       const ch=!seen||LK.some(k=>JSON.stringify(fresh[k])!==JSON.stringify(S[k]));
       Object.assign(S,fresh);seen=true;if($('login').open)$('login').close();
-      if(ch)/^(en|ec|te|td|tc)$/.test(document.activeElement?.id)?(dirty=true,save()):all();else save();
+      if(ch)/^(en|ec|eo|te|td|tc)$/.test(document.activeElement?.id)?(dirty=true,save()):all();else save();
       say('מעודכן');
     }
   }catch(e){console.warn("sync",String(e));say(S.Q.length?'אין חיבור. השינויים שמורים בטלפון ויישלחו כשהחיבור יחזור.':'אין חיבור. זו הרשימה האחרונה שנשמרה בטלפון.')}
@@ -213,23 +215,26 @@ const guess=n=>{const P=prods(),w=n.split(' ');
 let open=null,undo=null,timer,sel=-1,hits=[];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const other=()=>S.l==='s'?'u':'s',names={s:'סופר',u:'דחוף · ויקטורי'};
-const row=i=>`<li data-id="${esc(i.id)}" class="${i.cart?'c':''}"><div class="row">
+const OS=['KSP','סופר־פארם'],ordOf=i=>i.ord?OS.includes(i.ord)?i.ord:'אחר':'';
+const row=i=>`<li data-id="${esc(i.id)}" class="${i.ord?'o':i.cart?'c':''}"><div class="row">
 <button class="ck" data-a="cart" role="checkbox" aria-checked="${i.cart}" aria-label="${esc(i.n)} בעגלה"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>בעגלה</button>
-<div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small></div>
+<div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.ord?`<span class="tg">הוזמן ב־${esc(i.ord==='אחר'?'אונליין':i.ord)}</span>`:''}</div>
 <button class="pl" data-a="open" aria-expanded="${open===i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">+</button>
-<button class="by" data-a="buy" aria-label="קניתי ${esc(i.n)}">קניתי</button></div>
+<button class="by" data-a="buy" aria-label="${i.ord?'הגיע':'קניתי'} ${esc(i.n)}">${i.ord?'הגיע':'קניתי'}</button></div>
 ${open===i.id?`<div class="ed"><input id="en" data-a="note" value="${esc(i.note)}" placeholder="הערה, למשל: 2 יחידות" aria-label="הערה">
 <select id="ec" aria-label="מחלקה">${cats.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+<div class="oc" role="group" aria-label="הוזמן אונליין"><span>הוזמן?</span>${[['','לא'],['KSP','KSP'],['סופר־פארם','סופר־פארם'],['אחר','אחר']].map(([v,t])=>`<button data-a="ord" data-v="${v}" aria-pressed="${ordOf(i)===v}">${t}</button>`).join('')}</div>
+${ordOf(i)==='אחר'?`<input id="eo" value="${esc(i.ord==='אחר'?'':i.ord)}" placeholder="איפה הוזמן? למשל: איקאה" aria-label="איפה הוזמן">`:''}
 <div class="r"><button data-a="move">העברה ל${S.l==='s'?'דחוף':'סופר'}</button><button data-a="open">סיום</button></div></div>`:''}</li>`;
 function draw(){
-  const L=S[S.l],k=L.filter(i=>i.cart).length;
-  $('list').innerHTML=L.length?cats.map(c=>{const g=L.filter(i=>i.c===c).sort((a,b)=>rank(a.n)-rank(b.n)||a.n.localeCompare(b.n,'he'));
+  const L=S[S.l],A=L.filter(i=>!i.ord),k=A.filter(i=>i.cart).length,ko=L.length-A.length;
+  $('list').innerHTML=L.length?cats.map(c=>{const g=L.filter(i=>i.c===c).sort((a,b)=>(!!a.ord-!!b.ord)||rank(a.n)-rank(b.n)||a.n.localeCompare(b.n,'he'));
     return g.length?`<section><h2>${esc(c)}</h2><ul>${g.map(row).join('')}</ul></section>`:''}).join('')
     :!seen&&!S.s.length&&!S.u.length?`<div class="none">טוען את הרשימה…</div>`:`<div class="none"><h2>אין מה לקנות</h2>הרשימה ריקה. מוסיפים מוצר בשורה למעלה.</div>`;
   $('tabs').classList.toggle('u',S.l==='u');
   $('tabs').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.l===S.l);b.querySelector('span').textContent=S[b.dataset.l].length||''});
-  $('bar').style.width=L.length?k/L.length*100+'%':0;
-  $('ptxt').textContent=`${k} מתוך ${L.length} בעגלה`;
+  $('bar').style.width=A.length?k/A.length*100+'%':0;
+  $('ptxt').textContent=`${k} מתוך ${A.length} בעגלה`+(ko?` · ${ko} הוזמנו`:'');
   $('aw').hidden=!k||S.m!=='s';$('all').textContent=k===1?'קניתי את המוצר שבעגלה':`קניתי את ${k} המוצרים שבעגלה`;
   badges();save();
 }
@@ -279,12 +284,13 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'
   const el=b.closest('li'),L=S[S.l],i=L.find(x=>x.id===el.dataset.id);if(!i)return;
   if(b.dataset.a==='cart'){i.cart=!i.cart;push({op:'set',l:S.l,id:i.id,cart:i.cart});el.classList.toggle('c',i.cart);const o=open;draw();open=o;li(i.id).querySelector('.ck').focus({preventScroll:true})}
   if(b.dataset.a==='buy')buy([i.id]);
+  if(b.dataset.a==='ord'){const v=b.dataset.v;if(ordOf(i)!==v){i.ord=v;i.cart=false;push({op:'set',l:S.l,id:i.id,ord:v,cart:false})}draw();if(v==='אחר')$('eo')?.focus();else if(v)toast(`${i.n} סומן כהוזמן ב־${v}`)}
   if(b.dataset.a==='open'){open=open===i.id?null:i.id;draw();if(open)$('en').focus()}
   if(b.dataset.a==='move'){const t=other();push({op:'move',l:S.l,id:i.id});S[S.l]=L.filter(x=>x!==i);if(!S[t].some(x=>x.n===i.n))S[t].push({...i,cart:false});open=null;draw();toast(`${i.n} עבר לרשימת ${names[t]}`)}});
-$('list').addEventListener('input',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='en'){i.note=e.target.value;push({op:'set',l:S.l,id:i.id,note:i.note});const s=e.target.closest('li').querySelector('small');s.textContent=i.note;s.hidden=!i.note;save()}});
+$('list').addEventListener('input',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='eo'){i.ord=e.target.value.trim()||'אחר';push({op:'set',l:S.l,id:i.id,ord:i.ord});const t=e.target.closest('li').querySelector('.tg');if(t)t.textContent='הוזמן ב־'+(i.ord==='אחר'?'אונליין':i.ord);save()}if(i&&e.target.id==='en'){i.note=e.target.value;push({op:'set',l:S.l,id:i.id,note:i.note});const s=e.target.closest('li').querySelector('small');s.textContent=i.note;s.hidden=!i.note;save()}});
 $('list').addEventListener('keydown',e=>{if(e.target.id==='en'&&e.key==='Enter'){open=null;draw()}});
 $('list').addEventListener('change',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='ec'){i.c=e.target.value;push({op:'set',l:S.l,id:i.id,c:i.c});S.learn=[{n:i.n,c:i.c},...S.learn.filter(p=>p.n!==i.n)];draw();flash(i.id)}});
-$('all').addEventListener('click',()=>buy(S[S.l].filter(i=>i.cart).map(i=>i.id)));
+$('all').addEventListener('click',()=>buy(S[S.l].filter(i=>i.cart&&!i.ord).map(i=>i.id)));
 $('undo').addEventListener('click',()=>{undo?.();$('tw').hidden=true});
 $('paste').addEventListener('click',()=>$('dlg').showModal());$('cls').addEventListener('click',()=>$('dlg').close());
 $('imp').addEventListener('click',()=>{let c=0;
@@ -448,7 +454,7 @@ async function shared(){
     for(const k of ks){const r=await c.match(k);if(k.url.endsWith('/text'))t=await r.text();else f.push(await r.blob());await c.delete(k)}
     if(!f.length&&!t)return;S.m='p';show();$('txt').value=t;$('ost').textContent='';start();f.length?pics(f):$('scan').click()}catch(e){console.warn(String(e))}
 }
-$('list').addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!/^(en|ec|te|td|tc)$/.test(document.activeElement?.id)){dirty=false;all()}},150));
+$('list').addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!/^(en|ec|eo|te|td|tc)$/.test(document.activeElement?.id)){dirty=false;all()}},150));
 $('tlist').addEventListener('focusout',()=>$('list').dispatchEvent(new Event('focusout')));
 $('login').addEventListener('cancel',e=>e.preventDefault());
 $('lf').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value.trim();if(!c)return;S.code=c;$('lerr').textContent='בודק…';$('lgo').disabled=true;sync().then(()=>{if($('login').open&&S.code)$('lerr').textContent='אין חיבור לגיליון. אפשר לנסות שוב.'})});
