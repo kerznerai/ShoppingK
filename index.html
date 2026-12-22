@@ -88,6 +88,7 @@ li.c{background:var(--yelbg)}
 .ed input,.ed select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 12px}
 .ed .r{flex-wrap:wrap}.ed .r button{color:var(--link);font-weight:600;font-size:15px;padding-inline:10px}
 .o .nm{color:var(--soft)}.o .ck{visibility:hidden}.tg{display:inline-block;background:light-dark(#e3ecf7,#2a3c58);color:var(--link);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;margin-top:2px}
+.oc1{border:1px solid var(--line);border-radius:12px;padding-inline:14px;font-size:15px;min-height:42px;justify-self:start}.oc1[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b2b44;font-weight:700}
 .oc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.oc span{font-size:14px;color:var(--soft);margin-inline-end:4px}.oc button{border:1px solid var(--line);border-radius:12px;padding-inline:12px;font-size:15px;min-height:40px}.oc [aria-pressed=true]{background:var(--yel);color:#1b2b44;border-color:var(--yel);font-weight:700}
 .fl{animation:fl 1s}@keyframes fl{30%{background:var(--yel)}}
 .none{text-align:center;padding:52px 20px;color:var(--soft)}.none h2{font-size:22px;margin-bottom:6px}
@@ -132,7 +133,7 @@ textarea::placeholder{color:var(--soft);opacity:1}
 }}
 #kdlg{padding:18px;width:min(500px,calc(100vw - 24px));max-height:92dvh;overflow:auto}
 nav{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:4;padding-bottom:env(safe-area-inset-bottom,0)}
-nav div{display:grid;grid-template-columns:repeat(3,1fr)}nav button{min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;color:var(--soft)}
+nav div{display:grid;grid-template-columns:repeat(5,1fr)}nav button{min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;color:var(--soft)}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:var(--link);font-weight:700}
 nav button{position:relative;border-radius:0}nav b{position:absolute;top:6px;inset-inline-start:calc(50% + 9px);background:var(--yel);color:#1b2b44;font-size:13px;line-height:18px;min-width:18px;border-radius:9px;padding-inline:5px}
 .tk .nm{padding:9px 6px;overflow-wrap:anywhere}.tk .by{padding-inline:12px}
@@ -142,7 +143,65 @@ nav button{position:relative;border-radius:0}nav b{position:absolute;top:6px;ins
 <div id="vt" hidden><header><div class="w"><div class="top"><h1>המשימות שלנו</h1></div></div></header>
 <div class="w add"><form class="box" id="tf" autocomplete="off"><div class="r"><input id="tq" placeholder="מה צריך לעשות?" aria-label="שם המשימה" enterkeyhint="done"><button type="button" class="nt" id="tnb" aria-expanded="false">+ פירוט</button><button class="go">הוספה</button></div>
 <div class="r" id="tnr" hidden><input id="tn" placeholder="פירוט, אם צריך" aria-label="פירוט"></div></form></div><main class="w tk"><div id="tlist"></div></main></div>
-<nav aria-label="אזורים"><div class="w" id="nav"><button data-m="s"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 10H5zM8 9l3-5M16 9l-3-5"/></svg>קניות<b></b></button><button data-m="p"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>חבילות<b></b></button><button data-m="t"><svg viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6h8M12 13h8M12 20h8"/></svg>משימות<b></b></button></div></nav>
+<style>
+#vh header{padding:22px 0 54px}#vh .hi{font-size:29px;line-height:1.1;font-weight:500}#vh .dt{opacity:.85;margin-top:4px}
+.qq{background:var(--card);border-radius:22px;padding:16px 18px;margin-top:-38px;box-shadow:0 6px 22px #1b2b4422;position:relative}
+.qq small{display:inline-block;background:var(--yel);color:#1b2b44;font-weight:700;font-size:13px;border-radius:8px;padding:1px 9px}
+.qq p{margin:8px 0 2px;font-size:18px;line-height:1.45}.qq cite{font-style:normal;color:var(--soft);font-size:14px}
+.qtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.qt{background:var(--card);border-radius:20px;padding:14px;text-align:start;display:grid;gap:4px;align-content:start;min-height:120px}.qt.wide{grid-column:1/-1;min-height:0}
+.qt h3{font-size:16px;color:var(--link);font-weight:500;margin:0}
+.qbig{font-family:Fredoka,Assistant,sans-serif;font-size:32px;line-height:1;font-weight:600}.qbig span{font-family:Assistant,sans-serif;font-size:15px;font-weight:600;color:var(--soft);margin-inline-start:4px}
+.qsub{font-size:14px;color:var(--soft)}.ql,.ql2{color:var(--late)}.qt .ql{font-weight:700}
+.qbar{display:flex;height:12px;border-radius:9px;overflow:hidden;background:light-dark(#dbe7f5,#2a3c58);margin-top:6px}.qbar i{display:block;height:100%}
+.qchips{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--soft);margin-top:4px}.qchips b{color:var(--ink)}
+#vme .ph{background:var(--blue);color:#fff;padding:20px 0 18px}#vme .ph h1{font-size:27px;font-weight:500}
+.qseg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#0000002e;border-radius:18px;padding:4px;margin-top:14px}
+.qseg i{position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);background:var(--yel);border-radius:14px;transition:transform .28s cubic-bezier(.3,1.2,.5,1)}
+.qseg.b i{transform:translateX(-100%)}.qseg button{position:relative;font-weight:600;color:#fff}.qseg [aria-selected=true]{color:#1b2b44}
+.qpt{display:grid;gap:10px;margin-top:14px}.qptile{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:start;gap:2px 10px}
+.qptile h2{font-size:21px;color:var(--link);margin:0}.qptile span{grid-row:2;color:var(--soft);font-size:15px}.qptile i{grid-row:1/3;grid-column:2;font-style:normal;font-size:28px;color:var(--link)}
+.qback{color:var(--link);font-weight:600;padding-inline:4px;margin-top:8px}
+.qbox{background:var(--card);border-radius:20px;padding:14px;margin-top:10px}.qbox>h2{font-size:19px;color:var(--link);margin:0 0 8px}
+.qkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.qkpi div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.qkpi b{display:block;font-family:Fredoka,Assistant,sans-serif;font-size:24px;font-weight:600;line-height:1.1}.qkpi span{font-size:14px;color:var(--soft)}
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.qrow input,#vme input,#vme select{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:6px 10px;font-size:16px;color:var(--ink)}.qrow input{flex:1 1 120px}
+#vme ul.ql{list-style:none;margin:8px 0 0;padding:0;background:none;border-radius:0;overflow:visible;color:inherit}
+#vme ul.ql li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0;min-height:52px}#vme ul.ql li:first-child{border-top:0}
+.qn{flex:1;overflow-wrap:anywhere}.qn small{display:block;color:var(--soft);font-size:14px}.qamt{font-weight:700;flex:none}.qx{color:var(--soft);width:40px;font-size:20px;flex:none}
+.qby{background:var(--blue);color:#fff;font-size:15px;font-weight:600;padding-inline:13px;flex:none}.qln{color:var(--link);font-weight:600;padding-inline:8px;font-size:15px}
+.qbatch{background:var(--yelbg);border-radius:16px;padding:12px;margin-top:10px}.qtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.qbatch .qbig{font-size:26px}
+.qprog{height:8px;background:#ffffff80;border-radius:9px;overflow:hidden;margin:8px 0}.qprog i{display:block;height:100%;background:var(--blue)}
+.qtag{font-size:13px;background:light-dark(#dbe7f5,#2a3c58);color:var(--link);border-radius:8px;padding:1px 8px;font-weight:600}
+#vme details{margin-top:10px}#vme summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display:flex;align-items:center}
+.qmt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}.qmt button{border:1px solid var(--line);border-radius:14px;font-weight:600;display:grid;line-height:1.2;padding:6px}.qmt small{font-weight:400;color:var(--soft);font-size:13px}
+.qmt [aria-selected=true]{background:var(--yel);border-color:var(--yel);color:#1b2b44}.qmt [aria-selected=true] small{color:#1b2b44}
+.qday{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:4px 8px;align-items:center;padding:6px 4px;border-top:1px solid var(--line)}
+.qd{font-weight:700;line-height:1.15}.qd small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.qday>select{width:100%;min-height:40px!important;padding:4px 6px!important;font-size:15px!important}
+.qoff{border:1px solid var(--line);border-radius:12px;padding-inline:10px;font-size:14px;min-height:40px;color:var(--soft)}.qoff[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.qtm{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.qtm label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.qtm input{width:100%;min-height:42px!important;padding:4px 6px!important}
+.qday.miss{background:var(--yelbg);border-radius:10px}.qday.fut{opacity:.55}.qday.today .qd{color:var(--link)}.qday.miss .qd small{color:var(--late);font-weight:700}
+.qrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qrs span{background:var(--bg);border-radius:10px;padding:4px 6px 4px 10px;display:inline-flex;align-items:center;gap:2px}.qrs button{min-height:30px;width:30px;color:var(--soft)}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qbtns button:not(.go){color:var(--link);font-weight:600;padding-inline:10px}
+.qsum{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.qsum td{border-top:1px solid var(--line);padding:6px 4px}.qsum td:last-child{text-align:end}
+#rept{width:100%;min-height:140px;margin-top:6px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-size:15px;line-height:1.5;color:var(--ink)}
+#rep,#adlg{width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto}#rep h2,#pay h2,#who h2,#adlg h2{font-size:21px;margin:0}
+#pay input,#adlg input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px;color:var(--ink);margin-top:4px}
+#adlg label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.chs{display:flex;flex-wrap:wrap;gap:6px}.chs button{border:1px solid var(--line);border-radius:12px;padding-inline:12px;font-size:15px;min-height:42px}.chs [aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b2b44;font-weight:700}
+</style>
+<div id="vh" hidden><header><div class="w"><h1 class="hi" id="hhi"></h1><div class="dt" id="hdt"></div></div></header>
+<div class="w"><div class="qq" role="note"><small id="hqk"></small><p id="hqt"></p><cite id="hqs"></cite></div><div class="qtiles" id="htiles"></div></div></div>
+<div id="vme" hidden><div class="ph"><div class="w"><h1>האזור האישי</h1><div class="qseg" id="meseg" role="tablist"><i></i><button role="tab" data-p="r">רונישי</button><button role="tab" data-p="t">תמושי</button></div></div></div>
+<div class="w" id="mepr"></div><input type="file" id="cpic" accept="image/*" hidden></div>
+<dialog id="who"><h2>מי משתמש בטלפון הזה?</h2><p>צריך לבחור פעם אחת. ככה "אישי" נפתח ישר על האזור שלך.</p><div class="qbtns"><button class="go" data-w="r">רונישי</button><button class="go" data-w="t">תמושי</button></div></dialog>
+<dialog id="pay"><h2>אילנה החזירה לי</h2><p id="payt"></p><input id="paya" type="number" inputmode="decimal" min="0" step="0.01" aria-label="סכום שהתקבל"><div class="qbtns"><button class="go" id="payok">שמירה</button><button id="payall">כל הסכום</button><button data-x>ביטול</button></div></dialog>
+<dialog id="rep"><h2 id="reph"></h2><div id="repb"></div><div class="qbtns"><button class="go" id="repc">העתקה כטקסט</button><button data-x>סגירה</button></div></dialog>
+<dialog id="adlg"><h2>החבילה הגיעה</h2><p id="at"></p><p style="margin-bottom:6px">איפה לאסוף?</p><div class="chs" id="ach"></div><input id="aot" placeholder="שם המקום" aria-label="מקום אחר" hidden>
+<label>קוד איסוף (לא חובה)<input id="acode" inputmode="text"></label><label>לאסוף עד (לא חובה)<input id="adue" type="date"></label>
+<div class="qbtns"><button class="go" id="aok">שמירה</button><button id="apaste">יש לי את הודעת האיסוף</button><button data-x>סגירה</button></div></dialog>
+<nav aria-label="אזורים"><div class="w" id="nav"><button data-m="h"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>בית<b></b></button><button data-m="s"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 10H5zM8 9l3-5M16 9l-3-5"/></svg>קניות<b></b></button><button data-m="p"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>חבילות<b></b></button><button data-m="t"><svg viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6h8M12 13h8M12 20h8"/></svg>משימות<b></b></button><button data-m="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>אישי<b></b></button></div></nav>
 <dialog id="kdlg"><div id="s1"><h2>הוספת חבילה</h2><p>מדביקים את ההודעה כמו שהיא, אפשר גם כמה יחד. או בוחרים צילום מסך.</p>
 <textarea id="txt" rows="7" aria-label="טקסט ההודעה" placeholder="שלום רוני, החבילה שלך ממתינה…"></textarea><input type="file" id="pic" accept="image/*" multiple hidden>
 <div class="b"><button class="go" id="scan">זיהוי הפרטים</button><button id="shot">צילום מסך</button><button id="man">הקלדה ידנית</button><button data-x>סגירה</button></div><p id="ost" role="status"></p></div>
@@ -165,13 +224,14 @@ const CAT={
 'ירקות ופירות':'עגבניות,עגבניות שרי,מלפפונים,גזר,גזר גמדי,בצל,בצל סגול,בצל ירוק,שום,תפוחי אדמה,בטטה,חסה,פלפל,כרוב,כרובית,ברוקולי,קישואים,חצילים,פטריות,סלק,דלעת,פטרוזיליה,כוסברה,שמיר,נענע,ג׳ינג׳ר,בננות,תפוחים,לימונים,אבוקדו,ענבים,תפוזים,קלמנטינות,אגסים,אבטיח,מלון,מנגו,תותים,אפרסקים',
 'מזווה':'לחם פרוס,לחם מלא,לחם רונישי,חלה,פיתות,לחמניות,טורטיות,באגט,פריכיות,קרקרים,אורז,פסטה,פתיתים,קוסקוס,קינואה,עדשים,ניוקי פסטה דלה קזה,טחינה,שמן זית,שמן קנולה,קמח,סוכר,מלח,פלפל שחור,פפריקה,כמון,חומץ,רסק עגבניות,רוטב עגבניות,טונה,תירס,זיתים,זיתים טבעות,קטשופ,מיונז,חרדל,רוטב סויה,דבש,ריבה,ממרח שקדים,חמאת בוטנים,קורנפלקס,גרנולה,שיבולת שועל,אבקת אפייה,פירורי לחם,קפה,תה,במבה,ביסלי,תפוצ׳יפס,פופקורן,שוקולד,עוגיות,ופלים,חלבה,אגוזים,שקדים,מים מינרליים,סודה,קולה,קולה זירו,מיץ תפוזים,מיץ ענבים,בירה,יין אדום,יין לבן,סימילאק גולד,מטרנה',
 'חלבי ובשר':'חלב,חלב 3%,חלב 1%,חלב ללא לקטוז,חלב סויה,חלב שקדים,חלב שיבולת שועל,ביצים L,גבינה לבנה,גבינה צהובה,קוטג׳,גבינת שמנת,גבינה בולגרית,מוצרלה,פרמזן,פטה,יוגורט,מעדן חלב,שמנת מתוקה,שמנת חמוצה,שמנת לבישול,חמאה,חומוס,סלט חצילים,סלט טורקי,חמוצים,עוף,חזה עוף,כרעיים,שניצל,בשר טחון,הודו,נקניקיות,פסטרמה,סלמון,דג אמנון,אפונה קפואה,שעועית ירוקה קפואה,תירס קפוא,פיצה קפואה,בורקס,מלוואח,גלידה,ארטיקים',
-'ניקיון':'נייר טואלט,מגבות נייר,טישו,סבון כלים,טבליות למדיח,אקונומיקה,אבקת כביסה,ג׳ל כביסה,מרכך כביסה,סנו בייבי,דורגול מקלחון,שקיות זבל,ספוגים,נוזל רצפות,משחת שיניים,מברשות שיניים,שמפו,מרכך שיער,סבון גוף,סבון ידיים,דאודורנט,סכיני גילוח,קרם לחות,קרם הגנה,תחבושות,טמפונים,צמר גפן,פרצטמול,פלסטרים,חיתולים,מגבונים,משחת החתלה',
+'ניקיון':'נייר טואלט,מגבות נייר,טישו,סבון כלים,טבליות למדיח,אקונומיקה,אבקת כביסה,ג׳ל כביסה,מרכך כביסה,סנו בייבי,דורגול מקלחון,שקיות זבל,ספוגים,נוזל רצפות,מגבונים לניקוי',
+'טואלטיקה':'משחת שיניים,מברשות שיניים,שמפו,מרכך שיער,סבון גוף,סבון ידיים,דאודורנט,סכיני גילוח,קרם לחות,קרם הגנה,תחבושות,טמפונים,צמר גפן,פרצטמול,פלסטרים,חיתולים,מגבונים,מגבונים לתינוקות,משחת החתלה',
 'בית ושונות':'כריות יפניות,נייר אפייה,נייר כסף,ניילון נצמד,סוללות,נורות,אוכל לחתול,אוכל לכלב'};
 const cats=Object.keys(CAT),base=cats.flatMap(c=>CAT[c].split(',').map(n=>({n,c}))),LAST=cats[cats.length-1];
 const KEY='home-shop-1';let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S??={l:'s',learn:[],s:[],u:[],code:'',Q:[]};
-for(const k of['p','w','t'])S[k]??=[];S.m??='s';S.pv??='p';
+for(const k of['p','w','t','c','b','h','r','q'])S[k]??=[];S.m='s';S.pv??='p';S.ps='';
 // בתוך מחלקה: מוצרים דומים זה ליד זה, לפי סדר המסד
 const rank=n=>{let k=base.findIndex(p=>p.n===n);if(k<0)k=base.findIndex(p=>n.startsWith(p.n+' '));if(k<0)k=base.findIndex(p=>p.n.split(' ')[0]===n.split(' ')[0]);return k<0?9999:k};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -182,7 +242,8 @@ function apply(D,o){
   else if(op==='set'&&i)Object.assign(i,x);
   else if(op==='move'&&i&&shop){const t=l==='s'?'u':'s';D[l]=L.filter(y=>y!==i);if(!D[t].some(y=>y.n===i.n)){i.cart=false;D[t].push(i)}}
 }
-const LK=['s','u','p','w','t'];
+const LK=['s','u','p','w','t','c','b','h','r','q'];
+const busy_=()=>{const a=document.activeElement;return!!a&&(/^(en|ec|eo|te|td|tc|to)$/.test(a.id)||!!a.closest?.('#vme')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))};
 let fly=0,again=false,busy=false,st,first=true,dirty=false,seen=false;
 const push=o=>{const p=S.Q[S.Q.length-1];
   if(o.op==='set'&&'note'in o&&p&&S.Q.length>fly&&p.op==='set'&&p.id===o.id&&'note'in p)Object.assign(p,o);else S.Q.push(o);
@@ -202,7 +263,7 @@ async function sync(){
       for(const o of S.Q)apply(fresh,{...o});
       const ch=!seen||LK.some(k=>JSON.stringify(fresh[k])!==JSON.stringify(S[k]));
       Object.assign(S,fresh);seen=true;if($('login').open)$('login').close();
-      if(ch)/^(en|ec|eo|te|td|tc)$/.test(document.activeElement?.id)?(dirty=true,save()):all();else save();
+      if(ch)busy_()?(dirty=true,save()):all();else save();cleanup();askWho();
       say('מעודכן');
     }
   }catch(e){console.warn("sync",String(e));say(S.Q.length?'אין חיבור. השינויים שמורים בטלפון ויישלחו כשהחיבור יחזור.':'אין חיבור. זו הרשימה האחרונה שנשמרה בטלפון.')}
@@ -218,13 +279,12 @@ const other=()=>S.l==='s'?'u':'s',names={s:'סופר',u:'דחוף · ויקטו�
 const OS=['KSP','סופר־פארם'],ordOf=i=>i.ord?OS.includes(i.ord)?i.ord:'אחר':'';
 const row=i=>`<li data-id="${esc(i.id)}" class="${i.ord?'o':i.cart?'c':''}"><div class="row">
 <button class="ck" data-a="cart" role="checkbox" aria-checked="${i.cart}" aria-label="${esc(i.n)} בעגלה"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>בעגלה</button>
-<div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.ord?`<span class="tg">הוזמן ב־${esc(i.ord==='אחר'?'אונליין':i.ord)}</span>`:''}</div>
+<div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.ord?`<span class="tg">הוזמן</span>`:''}</div>
 <button class="pl" data-a="open" aria-expanded="${open===i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">+</button>
 <button class="by" data-a="buy" aria-label="${i.ord?'הגיע':'קניתי'} ${esc(i.n)}">${i.ord?'הגיע':'קניתי'}</button></div>
 ${open===i.id?`<div class="ed"><input id="en" data-a="note" value="${esc(i.note)}" placeholder="הערה, למשל: 2 יחידות" aria-label="הערה">
 <select id="ec" aria-label="מחלקה">${cats.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-<div class="oc" role="group" aria-label="הוזמן אונליין"><span>הוזמן?</span>${[['','לא'],['KSP','KSP'],['סופר־פארם','סופר־פארם'],['אחר','אחר']].map(([v,t])=>`<button data-a="ord" data-v="${v}" aria-pressed="${ordOf(i)===v}">${t}</button>`).join('')}</div>
-${ordOf(i)==='אחר'?`<input id="eo" value="${esc(i.ord==='אחר'?'':i.ord)}" placeholder="איפה הוזמן? למשל: איקאה" aria-label="איפה הוזמן">`:''}
+<button class="oc1" data-a="ord" data-v="${i.ord?'':'כן'}" aria-pressed="${!!i.ord}">${i.ord?'✓ הוזמן אונליין':'הוזמן אונליין'}</button>
 <div class="r"><button data-a="move">העברה ל${S.l==='s'?'דחוף':'סופר'}</button><button data-a="open">סיום</button></div></div>`:''}</li>`;
 function draw(){
   const L=S[S.l],A=L.filter(i=>!i.ord),k=A.filter(i=>i.cart).length,ko=L.length-A.length;
@@ -284,7 +344,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'
   const el=b.closest('li'),L=S[S.l],i=L.find(x=>x.id===el.dataset.id);if(!i)return;
   if(b.dataset.a==='cart'){i.cart=!i.cart;push({op:'set',l:S.l,id:i.id,cart:i.cart});el.classList.toggle('c',i.cart);const o=open;draw();open=o;li(i.id).querySelector('.ck').focus({preventScroll:true})}
   if(b.dataset.a==='buy')buy([i.id]);
-  if(b.dataset.a==='ord'){const v=b.dataset.v;if(ordOf(i)!==v){i.ord=v;i.cart=false;push({op:'set',l:S.l,id:i.id,ord:v,cart:false})}draw();if(v==='אחר')$('eo')?.focus();else if(v)toast(`${i.n} סומן כהוזמן ב־${v}`)}
+  if(b.dataset.a==='ord'){const v=b.dataset.v;i.ord=v;i.cart=false;push({op:'set',l:S.l,id:i.id,ord:v,cart:false});draw();if(v)toast(`${i.n} סומן כהוזמן`)}
   if(b.dataset.a==='open'){open=open===i.id?null:i.id;draw();if(open)$('en').focus()}
   if(b.dataset.a==='move'){const t=other();push({op:'move',l:S.l,id:i.id});S[S.l]=L.filter(x=>x!==i);if(!S[t].some(x=>x.n===i.n))S[t].push({...i,cart:false});open=null;draw();toast(`${i.n} עבר לרשימת ${names[t]}`)}});
 $('list').addEventListener('input',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='eo'){i.ord=e.target.value.trim()||'אחר';push({op:'set',l:S.l,id:i.id,ord:i.ord});const t=e.target.closest('li').querySelector('.tg');if(t)t.textContent='הוזמן ב־'+(i.ord==='אחר'?'אונליין':i.ord);save()}if(i&&e.target.id==='en'){i.note=e.target.value;push({op:'set',l:S.l,id:i.id,note:i.note});const s=e.target.closest('li').querySelector('small');s.textContent=i.note;s.hidden=!i.note;save()}});
@@ -300,6 +360,14 @@ $('imp').addEventListener('click',()=>{let c=0;
 const PEOPLE=[['רינת',/רינת|rinat/i],['גבי',/גבי|gabi/i],['תמי',/תמי|tami/i],['רוני',/רוני|roni/i]];
 const PLACES=[['סלקשן',/סלקשי*ן|הפטיש\s*[46](?!\d)/],['סיטון מרקט (מאיר הרמן 5)',/סיטון\s*מרק|מאיר הרמן 5/],['אורגינל ZOO',/אורגינל\s*zoo/i]];
 const HOSTS=/^https?:\/\/([\w-]+\.)*(ksp\.co\.il|hfd\.sh|sop1\.biz|cheetahint\.com|delta\.co\.il)(\/|$)/i;
+const BRANDS=[['KSP',/(^|[^a-z])ksp([^a-z]|$)|קיי\.?אס\.?פי/i],['AliExpress',/ali\s?express|עלי\s?אקספרס/i],['טופיק',/toppik|טופיק/i],['נספרסו',/nespresso|נספרסו/i],['אבמיני',/אבמיני/],['Amazon',/amazon|אמזון/i],['iHerb',/iherb|אייהרב/i],['SHEIN',/shein|(^|[^א-ת])שיין([^א-ת]|$)/i],['Temu',/(^|[^a-z])temu([^a-z]|$)|(^|[^א-ת])טמו([^א-ת]|$)/i],['איקאה',/ikea|איקאה/i],['סופר־פארם',/super-?pharm|סופר[-־ ]?פארם/i],['Terminal X',/terminal\s?x|טרמינל איקס/i],['ZARA',/(^|[^a-z])zara([^a-z]|$)|זארה/i],['קסטרו',/castro|קסטרו/i],['ASOS',/(^|[^a-z])asos([^a-z]|$)/i]];
+const brand_=s=>(BRANDS.find(([,r])=>r.test(s||''))||[''])[0];
+// אישור הזמנה או קבלה: החבילה עוד בדרך
+const ORDER_RX=/אישור (?:ה?הזמנה|קני[יה]ה?|רכישה)|תודה (?:על רכישתך|על הזמנתך|שבחר|שהזמנת|שרכשת)|הזמנת(?:ך|כם)[^.\n]{0,30}?(?:התקבלה|נקלטה|תטופל|מאושרת|אושרה)|:\s*אושרה|סיכום (?:פרטי עסקה|ההזמנה)|ק(?:י)?בלת מסמך|order (?:confirm|received|placed)|thank you for your (?:order|purchase)/i;
+const PICK_RX=/ממתי[ןנ]|ממתינים|התקבלה בסניף|הגיעה ל|לאיסופך|נא לאסוף/;
+const isOrder=s=>{s=String(s||'').replace(/\s+/g,' ');return ORDER_RX.test(s)&&!PICK_RX.test(s)};
+// הודעה אחת ארוכה (מייל של הזמנה) לא מתפצלת לכמה חבילות
+function msgsOf(t){const a=splitMsgs(t);if(a.length>1&&isOrder(a.join(' ')))return[a.join('\n')];return a}
 const NUM={'שני':2,'יומיים':2,'שלושה':3,'ארבעה':4,'חמישה':5,'שבעה':7};
 function splitMsgs(t){
   t=t.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/^[, ]*([A-Za-z][A-Za-z '-]+?),?\s+שלום,?\s*$/gm,'שלום $1,').replace(/^\s*([A-Z]{2}\w{8,12})\s+משלוח\s*$/gm,'משלוח $1');
@@ -310,11 +378,11 @@ function dueFrom(d,n){const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);if
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function parseMsg(raw,today=new Date()){
   // קישור שנשבר בין שורות
-  const t=raw.replace(/(https?:\/\/)\s+(?=\S)/g,'$1').replace(/[ \t\u00a0]+/g,' ');
+  const t=raw.replace(/[\u0591-\u05C7]/g,'').replace(/(https?:\/\/)\s+(?=\S)/g,'$1').replace(/[ \t\u00a0]+/g,' ');
   const m=(r,k=1)=>{const x=t.match(r);return x?x[k].trim():''};
   const p={kind:'',from:'',place:'',num:'',who:'',hours:'',code:'',note:'',due:'',link:'',track:'',date:iso(today),way:false};
-  const dt=t.match(/בתאריך\s*(\d{1,2})[./](\d{1,2})[./](\d{4})/);if(dt)p.date=`${dt[3]}-${dt[2].padStart(2,'0')}-${dt[1].padStart(2,'0')}`;
-  const hello=m(/שלום[, ]+([^,\n]{2,40})/)||'';p.who=(PEOPLE.find(([,r])=>r.test(hello.split(/משלוח|החבילה/)[0]))||[''])[0];
+  const dt=t.match(/(?:בתאריך|תאריך ושעה)\s*(?:\d{1,2}:\d{2}\s*)?(\d{1,2})[./](\d{1,2})[./](\d{4})/);if(dt)p.date=`${dt[3]}-${dt[2].padStart(2,'0')}-${dt[1].padStart(2,'0')}`;
+  const hello=m(/(?:^|[^א-תA-Za-z])(?:שלום|היי|הי|hi|hello)[, ]+([^,\n]{2,40})/i)||'';p.who=(PEOPLE.find(([,r])=>r.test(hello.split(/משלוח|החבילה/)[0]))||[''])[0];
   if(/parcel\s*home/i.test(t)){p.kind='Parcel Home';p.from='Parcel Home';p.num=m(/מספר חבילה:?\s*(\d+)/);
     p.code=m(/קוד איסוף:?\s*([\d-]+)/)||m(/קוד אימות:?\s*(\d+)/);p.hours=m(/שעות פתיחה:?\s*([^\n]+)/)}
   else if(/ksp|קיי\.?אס\.?פי/i.test(t)){p.kind='KSP';p.from='KSP';p.num=m(/(?:הזמנה|הזמנתך מספר):?\s*(\d{6,})/).replace(/^0+/,'');
@@ -327,15 +395,19 @@ function parseMsg(raw,today=new Date()){
   else if(/דלתא/.test(t)){p.kind='דלתא';p.from='דלתא';p.num=m(/מספר חבילה:?\s*(\d+)/);p.place=/פאוור|ישפרו/.test(t)?'דלתא - סניף ישפרו':m(/בסניף\s+([^.\n]+)/)}
   else if(/צ['׳]?יטה|cheetah/i.test(t)){p.kind='צ׳יטה';p.from=m(/משלוח מספר\s+\S+\s+מ[- ]?(.+?)\s+ממתין/s);p.num=m(/משלוח מספר\s+(\S+)/)}
   else if(/נספרסו|nespresso/i.test(t)){p.kind='נספרסו';p.from='נספרסו';p.num=m(/(?:הזמנה|חבילה|משלוח)(?:\s+מספר)?:?\s*#?(\d{5,})/)}
-  else{p.num=m(/(?:מספר|מס['׳])\s*(?:חבילה|משלוח|הזמנה)?:?\s*([A-Za-z]*\d[\w-]{3,})/)||m(/\b([A-Z]{2}\d{8,}[A-Z]*)\b/);p.from=m(/(?:מאתר|מחברת|שנשלח מ)\s*([^\s,.]+)/);
+  else{p.num=m(/(?:ה?הזמנ(?:ה|תך|תכם)|order)\s*(?:מס(?:פר|['׳])?\.?)?\s*:?\s*#?\s*(\d{4,})/i)||m(/(?:מספר|מס['׳])\s*(?:חבילה|משלוח|הזמנה)?:?\s*([A-Za-z]*\d[\w-]{3,})/)||m(/\b([A-Z]{2}\d{8,}[A-Z]*)\b/);p.from=brand_(t)||m(/(?:מאתר|מחברת|שנשלח מ)\s*([^\s,.]+)/)||m(/שם העסק\s+([^\n]+?)\s*(?:בע["״]מ|$)/m)||m(/ק(?:י)?בלת מסמך מ\s*([^\s,.\n]+)/)||m(/^\s*\[([^\]\n]{2,40})\]/m)||m(/תודה שבחר(?:ת|תם)\s+(?:ב-?)?([^\s,.!]+)/);
     p.code=m(/קוד[^:\d\n]{0,25}:?\s*(\d{3,8})/)}
+  {const b=brand_(p.from);if(b)p.from=b}
+  if(!p.who){const n=m(/שם (?:משפחה|לקוח|מלא|המזמין)\s+([^\n]{2,30})/);p.who=(PEOPLE.find(([,r])=>r.test(n))||[''])[0]}
   if(!p.place)p.place=(PLACES.find(([,r])=>r.test(t))||[''])[0]||m(/ממתין\s+(?:לך\s+|לאיסוף\s+)?ב(?:חנות\s+|סניף\s+)?([^,.\n(]{3,40})/);
   const d=t.replace(/\s+/g,' ').match(/(\d+|שני|שלושה|ארבעה|חמישה|שבעה) ימי עסקים/);
   if(d){const[y,mo,da]=p.date.split('-');p.due=iso(dueFrom(new Date(y,mo-1,da),NUM[d[1]]||+d[1]))}
   const ls=[...t.matchAll(/https?:\/\/[^\s<>"]+/g)].filter(x=>!/לאחר\s+קבלת[^]{0,40}$/.test(t.slice(0,x.index))).map(x=>x[0].replace(/[.,)]+$/,''));
   p.link=ls.find(l=>HOSTS.test(l))||'';
-  p.way=/בדרכו? אלי|הגיע לארץ|יצאה? לדרך|נשלחה? אלי|הזמנתך התקבלה/.test(t.replace(/\s+/g,' '))&&!/ממתי[ןנ]|מוכנה לאיסוף|התקבלה בסניף/.test(t);
-  if(p.way){p.place='';p.due=''}
+  const T1=t.replace(/\s+/g,' ');p.txt=T1;
+  p.way=!PICK_RX.test(T1)&&(ORDER_RX.test(T1)||/בדרכו? אלי|הגיע לארץ|יצאה? לדרך|נשלחה? אלי/.test(T1));
+  if(p.way){p.due='';if(p.from!=='KSP')p.place='';
+    const rg=T1.match(/בין התאריכים\s*(\d{1,2})[-./](\d{1,2})[-./]\d{4}\s*ועד\s*(\d{1,2})[-./](\d{1,2})/);if(rg)p.note=[p.note,`צפי: ${+rg[1]}.${+rg[2]}–${+rg[3]}.${+rg[4]}`].filter(Boolean).join(' · ')}
   return p;
 }
 
@@ -343,20 +415,21 @@ function parseMsg(raw,today=new Date()){
 function fromImage(t){
   const cut=s=>s.replace(/(אפשר ללחוץ כדי|אי אפשר לענות|זוהי הודעה אוטומטית)[^]*/,'').trim();
   const all=splitMsgs(t),good=all.filter(s=>/^(שלום|לקוח יקר|קיי)/.test(s));
+  if(isOrder(all.join(' ')))return[{...parseMsg(cut(all.join('\n'))),link:'',img:true}];
   return(good.length?good:[all.join('\n')]).map(cut).filter(s=>s.length>8).map(s=>({...parseMsg(s),link:'',img:true}));
 }
 const TCATS=["תכנון חופשות", "אלבומי לופה וסרטונים", "ניהול הבית", "כללי"];
 const tguess=n=>/לופה|אלבום|סרטו|סרט /.test(n)?TCATS[1]:/חופש|טיסה|טיסות|מלון|נופש|דרכון|צימר/.test(n)?TCATS[0]:/ועד|ביטוח מבנה|דירה|ארנונה|חשמל|אינסטלט|טכנאי|מזגן|משכנתא|לתקן|תיקון/.test(n)?TCATS[2]:TCATS[3];
 // ---------- ניווט ----------
-function badges(){const n={s:S.s.length+S.u.length,p:S.p.length,t:S.t.length};document.querySelectorAll('#nav button').forEach(b=>{const m=b.dataset.m;b.toggleAttribute('aria-current',m===S.m);if(m===S.m)b.setAttribute('aria-current','page');b.querySelector('b').textContent=n[m];b.querySelector('b').hidden=!n[m]})}
-function show(){for(const m of['s','p','t'])$('v'+m).hidden=m!==S.m;badges()}
-function all(){draw();kdraw();tdraw();show()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(S.m!==b.dataset.m){S.m=b.dataset.m;$('aw').hidden=S.m!=='s'||!S[S.l].some(i=>i.cart);show();save()}scrollTo(0,0)});
+function badges(){const n={s:S.s.length+S.u.length,p:S.p.length,t:S.t.length,h:0,me:0};document.querySelectorAll('#nav button').forEach(b=>{const m=b.dataset.m;b.toggleAttribute('aria-current',m===S.m);if(m===S.m)b.setAttribute('aria-current','page');b.querySelector('b').textContent=n[m];b.querySelector('b').hidden=!n[m]})}
+function show(){for(const m of['h','s','p','t','me'])$('v'+m).hidden=m!==S.m;badges()}
+function all(){draw();kdraw();tdraw();hdraw();medraw();show()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='me'){if(S.m==='me'&&S.ps){S.ps='';medraw()}else if(S.m!=='me'){S.mp=S.me||S.mp;S.ps='';medraw()}}if(S.m!==b.dataset.m){S.m=b.dataset.m;$('aw').hidden=S.m!=='s'||!S[S.l].some(i=>i.cart);show();save()}scrollTo(0,0)});
 // ---------- משימות ----------
 let topen=null;
-const trow=i=>`<li data-id="${esc(i.id)}"><div class="row"><div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small></div>
+const trow=i=>`<li data-id="${esc(i.id)}"><div class="row"><div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.o?`<span class="tg">${esc(i.o)}</span>`:''}</div>
 <button class="pl" data-a="open" aria-expanded="${topen===i.id}" aria-label="פירוט: ${esc(i.n)}">+</button><button class="by" data-a="done">בוצע</button></div>
-${topen===i.id?`<div class="ed"><input id="te" value="${esc(i.n)}" aria-label="שם המשימה"><input id="td" value="${esc(i.note)}" placeholder="פירוט, אם צריך" aria-label="פירוט"><select id="tc" aria-label="קטגוריה">${TCATS.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select><div class="r"><button data-a="open">סיום</button></div></div>`:''}</li>`;
+${topen===i.id?`<div class="ed"><input id="te" value="${esc(i.n)}" aria-label="שם המשימה"><input id="td" value="${esc(i.note)}" placeholder="פירוט, אם צריך" aria-label="פירוט"><select id="tc" aria-label="קטגוריה">${TCATS.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="to" aria-label="באחריות"><option value="">באחריות שנינו</option>${['רוני','תמי'].map(o=>`<option value="${o}" ${o===i.o?'selected':''}>באחריות ${o}</option>`).join('')}</select><div class="r"><button data-a="open">סיום</button></div></div>`:''}</li>`;
 function tdraw(){const L=S.t;L.forEach(i=>{if(!TCATS.includes(i.c))i.c=tguess(i.n)});
   $('tlist').innerHTML=L.length?TCATS.map(c=>{const g=L.filter(i=>i.c===c);return g.length?`<section><h2>${esc(c)}</h2><ul>${g.map(trow).join('')}</ul></section>`:''}).join(''):`<div class="none">${seen?'<h2>הכול בוצע</h2>מוסיפים משימה בשורה למעלה.':'טוען את המשימות…'}</div>`;badges();save()}
 const tli=id=>[...document.querySelectorAll('#tlist li')].find(e=>e.dataset.id===id);
@@ -371,7 +444,8 @@ $('tlist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
 $('tlist').addEventListener('input',e=>{const i=S.t.find(x=>x.id===topen);if(!i)return;const v=e.target.value,li=e.target.closest('li');
   if(e.target.id==='te'&&v.trim()){i.n=v.trim();push({op:'set',l:'t',id:i.id,n:i.n,note:i.note});li.querySelector('.nm').firstChild.data=i.n}
   if(e.target.id==='td'){i.note=v.trim();push({op:'set',l:'t',id:i.id,note:i.note});const s=li.querySelector('small');s.textContent=i.note;s.hidden=!i.note}
-  if(e.target.id==='tc'){i.c=v;push({op:'set',l:'t',id:i.id,c:v});tdraw()}});
+  if(e.target.id==='tc'){i.c=v;push({op:'set',l:'t',id:i.id,c:v});tdraw()}
+  if(e.target.id==='to'){i.o=v;push({op:'set',l:'t',id:i.id,o:v});tdraw();hdraw()}});
 // ---------- חבילות ----------
 let V=[];
 // המספר מוביל רק איפה שמחפשים לפיו במדף
@@ -398,10 +472,12 @@ function kdraw(){
 }
 const F=[['from','ממי'],['num','מספר חבילה'],['who','עבור מי'],['place','היכן לאסוף'],['code','קוד'],['due','לאסוף עד'],['hours','שעות'],['note','הערות']];
 const same=(a,b)=>a&&b&&a.replace(/^0+/,'').toLowerCase()===b.replace(/^0+/,'').toLowerCase();
+const sfx=(a,b)=>!!(a&&b&&/^\d{4,}$/.test(a)&&/^\d{4,}$/.test(b)&&(a.endsWith(b)||b.endsWith(a)));
+const inTxt=(n,t)=>!!(n&&t&&String(n).length>=4&&new RegExp('(^|[^0-9A-Za-z])'+String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^0-9A-Za-z]|$)').test(t));
 function check(p){
-  p.dup=!p.edit&&!p.arr&&[...S.p,...(p.way?S.w:[])].find(x=>x.id!==p.id&&(same(x.num,p.num)&&x.from===p.from||same(x.track,p.track)));
+  p.dup=!p.edit&&!p.arr&&[...S.p,...(p.way?S.w:[])].find(x=>x.id!==p.id&&(same(x.num,p.num)&&x.from===p.from||same(x.track,p.track)||x.from===p.from&&sfx(x.num,p.num)));
   const w=S.w.filter(x=>x.id!==p.id),f=w.filter(x=>x.from===p.from&&(!x.num||!p.num)&&(!x.who||!p.who||x.who===p.who));
-  p.from0=!p.edit&&!p.way&&!p.arr&&!p.dup&&(w.find(x=>same(x.num,p.num)||same(x.track||x.num,p.track))||f.length===1&&f[0])||null;
+  p.from0=!p.edit&&!p.way&&!p.arr&&!p.dup&&(w.find(x=>same(x.num,p.num)||same(x.track||x.num,p.track)||x.from===p.from&&sfx(x.num,p.num)||inTxt(x.num,p.txt))||f.length===1&&f[0])||null;
   if(p.from0)p.who=p.who||p.from0.who;p.on=!p.dup;return p}
 function review(ps,title){
   V=ps.map(check);$('s1').hidden=true;$('s2').hidden=false;$('h2').textContent=title;
@@ -417,7 +493,7 @@ $('rev').addEventListener('input',e=>{const c=e.target.closest('.pc'),p=V[c.data
 const start=()=>{$('s1').hidden=false;$('s2').hidden=true;if(!$('kdlg').open)$('kdlg').showModal()};
 $('new').addEventListener('click',()=>{$('txt').value='';$('ost').textContent='';start();$('txt').focus()});
 $('back').addEventListener('click',start);
-$('scan').addEventListener('click',()=>{const m=splitMsgs($('txt').value);if(!m.length)return $('txt').focus();const ps=m.map(s=>({...parseMsg(s),id:nid()}));review(ps,ps.length>1?`זוהו ${ps.length} חבילות`:'בדיקת הפרטים')});
+$('scan').addEventListener('click',()=>{const m=msgsOf($('txt').value);if(!m.length)return $('txt').focus();const ps=m.map(s=>({...parseMsg(s),id:nid()}));review(ps,ps.length>1?`זוהו ${ps.length} חבילות`:'בדיקת הפרטים')});
 $('man').addEventListener('click',()=>review([{...parseMsg(''),id:nid()}],'חבילה חדשה'));
 document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>$('kdlg').close()));
 const FL=['date','from','place','num','who','hours','note','code','due','link','track'];
@@ -432,7 +508,7 @@ $('ktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('klist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('li').dataset.id,p=S[S.pv].find(x=>x.id===id);if(!p)return;
   if(b.dataset.a==='got'){S.p=S.p.filter(x=>x!==p);push({op:'del',l:'p',id:p.id});kdraw();toast('החבילה נאספה',()=>{const o={op:'add',l:'p',...p};apply(S,o);push(o);kdraw()})}
   if(b.dataset.a==='edit')review([{...p,edit:true}],'עריכת חבילה');
-  if(b.dataset.a==='arr')review([{...p,way:false,arr:true,date:iso(new Date())}],'החבילה הגיעה')});
+  if(b.dataset.a==='arr')arrive(p)});
 // ---------- צילום מסך: הזיהוי רץ בטלפון, התמונה לא נשלחת ----------
 let worker;
 const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';s.integrity='sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
@@ -454,7 +530,195 @@ async function shared(){
     for(const k of ks){const r=await c.match(k);if(k.url.endsWith('/text'))t=await r.text();else f.push(await r.blob());await c.delete(k)}
     if(!f.length&&!t)return;S.m='p';show();$('txt').value=t;$('ost').textContent='';start();f.length?pics(f):$('scan').click()}catch(e){console.warn(String(e))}
 }
-$('list').addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!/^(en|ec|eo|te|td|tc)$/.test(document.activeElement?.id)){dirty=false;all()}},150));
+// ---------- "הגיע": בוחרים מקום איסוף ----------
+let AR=null;
+const PLC=['סלקשן','סיטון מרקט (מאיר הרמן 5)','KSP - בקניותר','דלתא - סניף ישפרו','אורגינל ZOO'];
+function arrive(p){AR={...p};
+  const L=[...new Set([...(p.place?[p.place]:[]),...S.p.map(x=>x.place).filter(Boolean),...PLC])].slice(0,8);
+  $('at').textContent=[p.from,p.num].filter(Boolean).join(' · ');
+  $('ach').innerHTML=L.map(x=>`<button type="button" data-pl="${esc(x)}" aria-pressed="${x===p.place}">${esc(x)}</button>`).join('')+'<button type="button" data-pl="" aria-pressed="false">אחר</button>';
+  $('aot').hidden=true;$('aot').value='';$('acode').value=p.code||'';$('adue').value='';$('aok').disabled=!p.place;$('adlg').showModal()}
+$('ach').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;$('ach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  AR.place=b.dataset.pl;$('aot').hidden=!!b.dataset.pl;if(!b.dataset.pl){AR.place=$('aot').value.trim();$('aot').focus()}$('aok').disabled=!AR.place});
+$('aot').addEventListener('input',()=>{AR.place=$('aot').value.trim();$('aok').disabled=!AR.place});
+$('aok').addEventListener('click',()=>{if(!AR?.place)return;const q={id:AR.id};FL.forEach(k=>q[k]=AR[k]||'');q.place=AR.place;q.code=$('acode').value.trim()||AR.code||'';q.due=$('adue').value;q.date=iso(new Date());
+  const g=o=>{apply(S,o);push(o)};g({op:'add',l:'p',...q});g({op:'del',l:'w',id:AR.id});$('adlg').close();S.pv='p';kdraw();toast('החבילה עברה ל"לאיסוף"')});
+$('apaste').addEventListener('click',()=>{$('adlg').close();$('txt').value='';$('ost').textContent='';start();$('txt').focus()});
+$('adlg').querySelector('[data-x]').addEventListener('click',()=>$('adlg').close());
+
+// ---------- דף הבית ----------
+const NAME={r:'רונישי',t:'תמושי'},OWN={r:'רוני',t:'תמי'};
+const pd=n=>String(n).padStart(2,'0'),TD=()=>iso(new Date()),fm2=s=>{const[,m,d]=s.split('-');return`${d}.${m}`};
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],DL=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const nis=n=>(Math.round(n*100)/100).toLocaleString('he-IL')+' ₪';
+const QS=[
+['משפט ליום','גאונות היא אחוז אחד השראה ותשעים ותשעה אחוזים זיעה.','תומאס אדיסון, ממציא'],
+['משפט ליום','החיים הם כמו רכיבה על אופניים: כדי לשמור על שיווי משקל, צריך להמשיך לנוע.','אלברט איינשטיין, מתוך מכתב לבנו'],
+['משפט ליום','שום דבר בחיים אינו מפחיד. צריך רק להבין אותו.','מארי קירי, מדענית'],
+['משפט ליום','עשייה טובה עדיפה על דיבור טוב.','בנג׳מין פרנקלין, ממציא ומדינאי'],
+['משפט ליום','זמן שאבד לעולם לא יימצא שוב.','בנג׳מין פרנקלין'],
+['משפט ליום','אתה מפספס מאה אחוז מהזריקות שאתה לא זורק.','וויין גרצקי, שחקן הוקי'],
+['משפט ליום','החטאתי יותר מ־9,000 זריקות בקריירה. נכשלתי שוב ושוב, ובגלל זה אני מצליח.','מייקל ג׳ורדן'],
+['משפט ליום','בין אם אתה חושב שאתה יכול ובין אם אתה חושב שאתה לא יכול, אתה צודק.','מיוחס להנרי פורד'],
+['משפט ליום','הישארו רעבים, הישארו שוטים.','סטיב ג׳ובס, נאום בסטנפורד'],
+['משפט ליום','אם תרצו, אין זו אגדה.','בנימין זאב הרצל'],
+['משפט ליום','בישראל, כדי להיות ריאליסט, צריך להאמין בניסים.','דוד בן־גוריון'],
+['משפט ליום','לעולם אל תיכנעו, לעולם, לעולם, לעולם.','וינסטון צ׳רצ׳יל, נאום בהרו, 1941'],
+['משפט ליום','אל תשאלו מה המדינה יכולה לעשות בשבילכם. שאלו מה אתם יכולים לעשות בשביל המדינה.','ג׳ון פ. קנדי, נאום ההשבעה'],
+['משפט ליום','לרחף כמו פרפר, לעקוץ כמו דבורה.','מוחמד עלי'],
+['הידעת?','בננות מבשילות מהר יותר בשקית נייר, כי הגז שהן משחררות נשאר סביבן.','טיפ לבית'],
+['הידעת?','לחם מתיישן מהר יותר במקרר מאשר בארון. כדי לשמור אותו הרבה זמן, עדיף להקפיא פרוס.','טיפ לבית'],
+['הידעת?','ביצה טרייה שוקעת בכוס מים, וביצה ישנה מתחילה לצוף.','טיפ לבית'],
+['הידעת?','עגבניות שומרות על הטעם שלהן טוב יותר מחוץ למקרר, כל עוד הן לא בשלות מדי.','טיפ לבית'],
+['הידעת?','לימון בטמפרטורת החדר נותן יותר מיץ. אפשר גם לגלגל אותו על השיש לפני החיתוך.','טיפ לבית'],
+['הידעת?','קופסה פתוחה של סודה לשתייה במקרר עוזרת לספוג ריחות.','טיפ לבית'],
+['הידעת?','עשבי תיבול נשמרים טריים יותר כשהגבעולים בכוס מים, כמו זר פרחים.','טיפ לבית'],
+['הידעת?','בצל ותפוחי אדמה נשמרים טוב יותר במקום חשוך ומאוורר, לא בשקית סגורה.','טיפ לבית']];
+const CC={'ירקות ופירות':'#5f9e5f','מזווה':'#e7a83a','חלבי ובשר':'#9cc5f5','ניקיון':'#22558f','טואלטיקה':'#c97bb2','בית ושונות':'#a7a08f'};
+function hdraw(){
+  const now=new Date(),h=now.getHours(),g=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  $('hhi').textContent=S.me?`${g}, ${NAME[S.me]}`:g;
+  $('hdt').textContent=`יום ${['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][now.getDay()]}, ${now.getDate()} ב${MON[now.getMonth()]}`;
+  const doy=Math.floor((day(TD())-new Date(now.getFullYear(),0,1))/864e5),[qk,qt,qs]=QS[doy%QS.length];$('hqk').textContent=qk;$('hqt').textContent=qt;$('hqs').textContent=qs;
+  const A=S.s.filter(i=>!i.ord),C={};A.forEach(i=>C[i.c]=(C[i.c]||0)+1);const n=A.length,ord=S.s.length-n;
+  const nx=[...S.p].filter(x=>x.due).sort((a,b)=>a.due<b.due?-1:1)[0],lf=nx?Math.round((day(nx.due)-day(TD()))/864e5):0;
+  const mine=S.me?S.t.filter(x=>x.o===OWN[S.me]).length:0;
+  $('htiles').innerHTML=`
+  <button class="qt wide" data-go="s"><h3>קניות</h3><div class="qbig">${n}<span>בסופר${S.u.length?` · ${S.u.length} דחוף`:''}${ord?` · ${ord} הוזמנו`:''}</span></div>
+   ${n?`<div class="qbar" aria-hidden="true">${cats.filter(c=>C[c]).map(c=>`<i style="width:${C[c]/n*100}%;background:${CC[c]||'#999'}"></i>`).join('')}</div>
+   <div class="qchips">${cats.filter(c=>C[c]).map(c=>`<span>${esc(c)} <b>${C[c]}</b></span>`).join('')}</div>`:'<div class="qsub">הרשימה ריקה</div>'}</button>
+  <button class="qt" data-go="p"><h3>חבילות</h3><div class="qbig">${S.p.length}<span>לאיסוף</span></div>
+   <div class="qsub">${nx?`${esc(nx.from||nx.place)} · ${lf<=1?`<b class="ql">${lf<0?'עבר המועד':lf===0?'היום אחרון':'עד מחר'}</b>`:'עד '+fm2(nx.due)}`:S.p.length?'':'אין מה לאסוף'}</div><div class="qsub">${S.w.length} בדרך</div></button>
+  <button class="qt" data-go="t"><h3>משימות</h3><div class="qbig">${S.t.length}<span>פתוחות</span></div>
+   <div class="qsub">${S.me?mine?`${mine} באחריותך`:'אף אחת לא באחריותך':''}</div></button>`;
+}
+$('htiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.m=b.dataset.go;$('aw').hidden=S.m!=='s'||!S[S.l].some(i=>i.cart&&!i.ord);show();save();scrollTo(0,0)});
+
+// ---------- מי משתמש בטלפון ----------
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;S.me=S.mp=b.dataset.w;$('who').close();save();all()});
+$('who').addEventListener('cancel',e=>e.preventDefault());
+const askWho=()=>{if(seen&&!S.me&&!$('who').open&&!$('login').open)$('who').showModal()};
+
+// ---------- אזור אישי ----------
+const g_=o=>{apply(S,o);push(o)};
+const AUTO_OFF=['בחירה','חג'],DEF_R=['מחלה','בחירה','חופש','ערב חג','חג'];
+const NOWM=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()]},PREVM=()=>{const[y,m]=NOWM();return m?[y,m-1]:[y-1,11]};
+const mins=t=>{const[h,m]=String(t||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)};
+const offOf=e=>!!(e&&e.off),dur=e=>{if(!e||offOf(e))return 0;const a=mins(e.f),b=mins(e.t);if(a===null||b===null)return 0;let d=b-a;if(d<0)d+=1440;return d};
+const hm=n=>`${Math.floor(n/60)}:${pd(n%60)}`,has=e=>!!(e&&(e.f||e.t||e.r||e.off));
+const HM=()=>Object.fromEntries(S.h.map(x=>[x.k,x]));
+function wdays(y,m){const o=[];for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const x=new Date(y,m,d);if(x.getDay()<5)o.push(iso(x))}return o}
+function hstat(y,m){const H=HM(),ds=wdays(y,m),T=TD();let h=0,w=0,miss=0;const R={};
+  for(const k of ds){const e=H[k],d=dur(e);if(d){h+=d;w++}if(e?.r)R[e.r]=(R[e.r]||0)+1;if(!has(e)&&k<T)miss++}return{ds,h,w,miss,R,H}}
+const reasons=()=>S.r.length?S.r.map(x=>x.n):DEF_R;
+const leftB=b=>Math.round((+b.t-(+b.paid||0))*100)/100;
+let meYm=null;
+function tasksBox(p){
+  const mine=S.q.filter(x=>x.o===OWN[p]),shared=S.t.filter(x=>x.o===OWN[p]);
+  return`<div class="qbox"><h2>משימות אישיות</h2>
+  <form class="qrow" data-f="task"><input id="mti" placeholder="משימה רק שלי" aria-label="משימה אישית חדשה"><button class="go">הוספה</button></form>
+  <ul class="ql">${mine.map(t=>`<li data-id="${esc(t.id)}"><div class="qn">${esc(t.n)}</div><button class="qby" data-a="qdone">בוצע</button></li>`).join('')}
+  ${shared.map(t=>`<li data-id="${esc(t.id)}"><div class="qn">${esc(t.n)}<small><span class="qtag">ממשימות הבית</span></small></div><button class="qby" data-a="tdone">בוצע</button></li>`).join('')}</ul>
+  ${!mine.length&&!shared.length?'<p class="qsub">אין משימות פתוחות.</p>':''}
+  <p class="qsub">משימה מ"משימות" שמסמנים באחריות ${OWN[p]} מופיעה כאן אוטומטית.</p></div>`}
+function cashBox(){
+  const open=S.c.filter(i=>!i.b),os=open.reduce((s,i)=>s+(+i.a||0),0),pend=S.b.filter(b=>!b.fin),hist=S.b.filter(b=>b.fin).sort((a,b)=>a.fin<b.fin?1:-1),ps=pend.reduce((s,b)=>s+leftB(b),0);
+  const items=b=>S.c.filter(i=>i.b===b.id);
+  return`<div class="qbox"><h2>קופה קטנה לעבודה</h2>
+  <div class="qkpi"><div><b>${nis(os)}</b><span>${open.length} קבלות שעוד לא הוגשו</span></div><div><b>${nis(ps)}</b><span>ממתין מאילנה</span></div></div>
+  <form class="qrow" data-f="cash"><input id="mcw" placeholder="על מה?" aria-label="על מה ההוצאה"><input id="mca" type="number" inputmode="decimal" min="0" step="0.01" placeholder="סכום" aria-label="סכום בשקלים" style="flex:0 1 110px"><button class="go">הוספה</button></form>
+  <div class="qrow" style="margin-top:6px"><button class="qln" data-a="scan">צילום קבלה</button><span class="qsub" id="mcs" role="status"></span></div>
+  <ul class="ql">${open.map(i=>`<li data-id="${esc(i.id)}"><div class="qn">${esc(i.w)}<small>${i.d?fm2(i.d):''}</small></div><span class="qamt">${nis(+i.a||0)}</span><button class="qx" data-a="cdel" aria-label="מחיקת ${esc(i.w)}">×</button></li>`).join('')}</ul>
+  ${open.length?`<div class="qbtns"><button class="go" data-a="send">הגשתי לאילנה (${nis(os)})</button></div>`:''}
+  ${pend.map(b=>{const t=+b.t,p=+b.paid||0,it=items(b);return`<div class="qbatch" data-id="${esc(b.id)}"><div class="qtop"><div><div class="qbig">${nis(t-p)}</div><div class="qsub">ממתין · הוגש ב־${b.d?fm2(b.d):''} · ${it.length} קבלות${p?` · התקבלו ${nis(p)} מתוך ${nis(t)}`:''}</div></div>
+   <button class="qby" data-a="pay">אילנה החזירה לי</button></div><div class="qprog"><i style="width:${t?p/t*100:0}%"></i></div>
+   <details><summary>מה הוגש</summary><ul class="ql">${it.map(i=>`<li><div class="qn">${esc(i.w)}</div><span class="qamt">${nis(+i.a||0)}</span></li>`).join('')}</ul></details></div>`}).join('')}
+  ${hist.length?`<details><summary>היסטוריה (${hist.length})</summary><ul class="ql">${hist.map(b=>`<li><div class="qn">${nis(+b.t)}<small>הוגש ב־${b.d?fm2(b.d):''} · התקבל ב־${fm2(b.fin)}${b.pays?` · ${esc(b.pays)}`:''}</small></div></li>`).join('')}</ul><p class="qsub">ההיסטוריה נמחקת אוטומטית אחרי 3 חודשים.</p></details>`:''}</div>`}
+function hoursBox(){
+  const N=NOWM(),P=PREVM(),[y,m]=meYm||N,st=hstat(y,m),T=TD(),RS=reasons();
+  return`<div class="qbox"><h2>דיווח שעות</h2>
+  <div class="qmt" role="tablist">${[[N,'החודש','mnow'],[P,'חודש קודם','mprev']].map(([v,t,a])=>`<button role="tab" data-a="${a}" aria-selected="${v[0]===y&&v[1]===m}">${t}<small>${MON[v[1]]}</small></button>`).join('')}</div>
+  <div class="qkpi"><div><b>${hm(st.h)}</b><span>שעות ב־${st.w} ימים</span></div><div><b>${st.miss||'✓'}</b><span>${st.miss?'ימים שעבר זמנם בלי דיווח':'אין ימים חסרים'}</span></div></div>
+  ${st.ds.map(k=>{const e=st.H[k]||{},x=day(k),d=dur(e),cls=k>T?'fut':k===T?'today':!has(e)?'miss':'';
+   return`<div class="qday ${cls}" data-k="${k}"><div class="qd">${DL[x.getDay()]} ${fm2(k)}<small>${cls==='miss'?'חסר':offOf(e)?'לא עבדה':d?hm(d)+' שע׳':k===T?'היום':''}</small></div>
+   <button class="qoff" data-a="off" aria-pressed="${offOf(e)}">לא עבדה</button>
+   <select data-f="r" aria-label="סיבה ב־${fm2(k)}"><option value="">${d?'יום רגיל':'סיבה'}</option>${[...new Set([...RS,...(e.r?[e.r]:[])])].map(r=>`<option ${r===e.r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+   ${offOf(e)?'':`<div class="qtm"><label>מ־<input type="time" data-f="f" value="${esc(e.f||'')}" aria-label="שעת התחלה ב־${fm2(k)}"></label><label>עד<input type="time" data-f="t" value="${esc(e.t||'')}" aria-label="שעת סיום ב־${fm2(k)}"></label></div>`}</div>`}).join('')}
+  <div class="qbtns"><button class="go" data-a="rep">הצגת סיכום</button></div>
+  <p class="qsub">נשמרים החודש הנוכחי והחודש הקודם. חודש ישן יותר נמחק, אז כדאי להעתיק את הסיכום לפני כן.</p>
+  <details><summary>עריכת רשימת הסיבות</summary><div class="qrs">${S.r.map(r=>`<span>${esc(r.n)}<button data-a="rdel" data-id="${esc(r.id)}" aria-label="הסרת ${esc(r.n)}">×</button></span>`).join('')}</div>
+  <form class="qrow" data-f="reason" style="margin-top:8px"><input id="mri" placeholder="סיבה חדשה, למשל: מילואים" aria-label="סיבה חדשה"><button class="go">הוספה</button></form></details></div>`}
+function medraw(){
+  const p=S.mp||S.me||'r';$('meseg').classList.toggle('b',p==='t');
+  $('meseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));
+  const sec=S.ps||'';
+  if(!sec){const pend=S.b.filter(b=>!b.fin).reduce((s,b)=>s+leftB(b),0),hs=hstat(...NOWM()),nt=S.q.filter(x=>x.o===OWN[p]).length+S.t.filter(x=>x.o===OWN[p]).length;
+    const T=p==='r'?[['cash','קופה קטנה',pend?`ממתין ${nis(pend)} מאילנה`:'אין החזרים פתוחים']]:[['hours','דיווח שעות',`${MON[NOWM()[1]]}: ${hm(hs.h)} שעות${hs.miss?` · ${hs.miss===1?'יום אחד חסר':hs.miss+' ימים חסרים'}`:''}`]];
+    T.push(['tasks','משימות אישיות',nt?`${nt} פתוחות`:'אין משימות פתוחות']);
+    $('mepr').innerHTML=`<div class="qpt">${T.map(([k,h,t])=>`<button class="qptile" data-sec="${k}"><h2>${h}</h2><span>${esc(t)}</span><i aria-hidden="true">‹</i></button>`).join('')}</div>`;return}
+  $('mepr').innerHTML=`<button class="qback" data-sec="">› חזרה</button>`+(sec==='tasks'?tasksBox(p):sec==='cash'?cashBox():hoursBox());
+}
+$('meseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.mp=b.dataset.p;S.ps='';medraw();save()}});
+$('mepr').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;S.ps=b.dataset.sec;medraw();scrollTo(0,0);save()},true);
+let payB=null;
+$('mepr').addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,p=S.mp||S.me||'r';
+  if(f==='task'){const n=$('mti').value.trim();if(!n)return $('mti').focus();g_({op:'add',l:'q',id:nid(),n,o:OWN[p]});medraw();$('mti').focus()}
+  if(f==='cash'){const w=$('mcw').value.trim(),a=+$('mca').value;if(!w)return $('mcw').focus();if(!(a>0))return $('mca').focus();
+    g_({op:'add',l:'c',id:nid(),d:TD(),w,a:String(Math.round(a*100)/100),b:''});medraw();$('mcw').focus();toast(`נוסף: ${w}, ${nis(a)}`)}
+  if(f==='reason'){const r=$('mri').value.trim();if(r&&!reasons().includes(r)){if(!S.r.length)DEF_R.forEach(n=>g_({op:'add',l:'r',id:nid(),n}));g_({op:'add',l:'r',id:nid(),n:r})}medraw()}
+  hdraw();badges()});
+$('mepr').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,id=b.closest('[data-id]')?.dataset.id;
+  if(a==='qdone'){const t=S.q.find(x=>x.id===id);if(!t)return;g_({op:'del',l:'q',id});toast('בוצע',()=>{g_({op:'add',l:'q',...t});medraw()})}
+  if(a==='tdone'){const t=S.t.find(x=>x.id===id);if(!t)return;g_({op:'del',l:'t',id});tdraw();toast('בוצע. ירד גם ממשימות הבית',()=>{g_({op:'add',l:'t',...t});tdraw();medraw()})}
+  if(a==='cdel'){const i=S.c.find(x=>x.id===id);if(!i)return;g_({op:'del',l:'c',id});toast('הקבלה נמחקה',()=>{g_({op:'add',l:'c',...i});medraw()})}
+  if(a==='send'){const open=S.c.filter(i=>!i.b),sum=open.reduce((s,i)=>s+(+i.a||0),0),bid=nid();
+    g_({op:'add',l:'b',id:bid,d:TD(),t:String(Math.round(sum*100)/100),paid:'0',fin:'',pays:''});open.forEach(i=>g_({op:'set',l:'c',id:i.id,b:bid}));
+    toast(`הוגש: ${nis(sum)}. ממתין לאילנה`,()=>{open.forEach(i=>g_({op:'set',l:'c',id:i.id,b:''}));g_({op:'del',l:'b',id:bid});medraw()})}
+  if(a==='pay'){payB=S.b.find(x=>x.id===id);if(!payB)return;$('payt').textContent=`נשאר לקבל ${nis(leftB(payB))} מתוך מה שהוגש ב־${fm2(payB.d)}. אפשר לרשום גם חלק מהסכום.`;$('paya').value=leftB(payB);$('pay').showModal();$('paya').select();return}
+  if(a==='scan'){$('cpic').click();return}
+  if(a==='mnow'||a==='mprev'){meYm=a==='mnow'?null:PREVM()}
+  if(a==='rdel'){if(id)g_({op:'del',l:'r',id})}
+  if(a==='rep'){report();return}
+  if(a==='off'){const k=b.closest('.qday').dataset.k;setDay(k,x=>{x.off=x.off?'':'כן';if(x.off){x.f=x.t=''}});return}
+  medraw();hdraw()});
+function setDay(k,fn){const cur=HM()[k],x={f:'',t:'',off:'',r:'',...(cur||{})};fn(x);const id=cur?.id||('H-'+k),f={f:x.f||'',t:x.t||'',off:x.off||'',r:x.r||''};
+  if(!has(f)){if(cur)g_({op:'del',l:'h',id})}else if(cur)g_({op:'set',l:'h',id,...f});else g_({op:'add',l:'h',id,k,...f});
+  medraw();hdraw();const el=$('mepr').querySelector(`[data-k="${k}"] [data-f="${document.activeElement?.dataset?.f||'r'}"]`);el?.focus()}
+$('mepr').addEventListener('change',e=>{const s=e.target.closest('.qday [data-f]');if(!s)return;const k=s.closest('.qday').dataset.k,f=s.dataset.f,v=s.value;
+  setDay(k,x=>{x[f]=v;if(f==='r'&&AUTO_OFF.includes(v)){x.off='כן';x.f=x.t=''}if((f==='f'||f==='t')&&v)x.off=''});
+  $('mepr').querySelector(`[data-k="${k}"] [data-f="${f}"]`)?.focus()});
+$('payall').addEventListener('click',()=>{$('paya').value=leftB(payB)});
+$('payok').addEventListener('click',()=>{const a=Math.min(+$('paya').value,leftB(payB));if(!(a>0))return $('paya').focus();
+  const paid=Math.round(((+payB.paid||0)+a)*100)/100,pays=(payB.pays?payB.pays+'; ':'')+`${fm2(TD())}: ${a}`,fin=paid>=+payB.t-0.004?TD():'';
+  g_({op:'set',l:'b',id:payB.id,paid:String(paid),pays,fin});toast(fin?'הכול התקבל. עבר להיסטוריה':`נרשם: ${nis(a)}. נשארו ${nis(leftB(payB))}`);$('pay').close();medraw();hdraw()});
+$('pay').querySelector('[data-x]').addEventListener('click',()=>$('pay').close());
+let repText='';
+function report(){const[y,m]=meYm||NOWM(),st=hstat(y,m),L=[];
+  const rows=st.ds.filter(k=>has(st.H[k])).map(k=>{const e=st.H[k],x=day(k),d=dur(e),v=d?`${e.f}–${e.t} (${hm(d)} שעות)${e.r?` · ${e.r}`:''}`:`לא עבדה${e.r?` · ${e.r}`:''}`;L.push(`${DL[x.getDay()]} ${fm2(k)}: ${v}`);return[`${DL[x.getDay()]} ${fm2(k)}`,v]});
+  const rs=Object.entries(st.R).map(([r,n])=>`${r}: ${n}`).join(' · ');
+  repText=`דיווח שעות - ${MON[m]} ${y}\n${L.join('\n')}\n\nסה״כ: ${hm(st.h)} שעות ב־${st.w} ימים${rs?`\n${rs}`:''}`;
+  $('reph').textContent=`דיווח שעות · ${MON[m]} ${y}`;
+  $('repb').innerHTML=`<div class="qkpi" style="margin-top:10px"><div><b>${hm(st.h)}</b><span>שעות</span></div><div><b>${st.w}</b><span>ימי עבודה</span></div></div>${rs?`<p class="qsub">${esc(rs)}</p>`:''}
+  <table class="qsum">${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${st.miss?`<p class="qsub ql2">${st.miss===1?'יום אחד עדיין בלי דיווח.':st.miss+' ימים עדיין בלי דיווח.'}</p>`:''}
+  <p class="qsub" style="margin:12px 0 0">הטקסט להעתקה:</p><textarea id="rept" readonly aria-label="טקסט הסיכום להעתקה"></textarea>`;$('rept').value=repText;$('repc').textContent='העתקה כטקסט';$('rep').showModal()}
+$('repc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(repText);$('repc').textContent='הועתק ✓'}catch{const t=$('rept');t.focus();t.select();$('repc').textContent='הטקסט מסומן. אפשר להעתיק'}});
+$('rep').querySelector('[data-x]').addEventListener('click',()=>$('rep').close());
+// סכום מצילום קבלה (רץ בטלפון, התמונה לא נשמרת)
+$('cpic').addEventListener('change',async()=>{const f=$('cpic').files[0];$('cpic').value='';if(!f)return;const st=()=>$('mcs');st()&&(st().textContent='קורא את הקבלה…');
+  try{await lib();worker??=await Tesseract.createWorker(['heb','eng']);const t=(await worker.recognize(f)).data.text;
+    const lines=t.split('\n'),num=s=>[...s.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?/g)].map(x=>+(x[1].replace(/,/g,'')+'.'+(x[2]||'0'))).filter(n=>n>0&&n<100000);
+    let c=lines.filter(l=>/סה["״']?כ|לתשלום|סכום|total/i.test(l)).flatMap(num);if(!c.length)c=lines.filter(l=>/₪|\.\d\d/.test(l)).flatMap(num);
+    const a=c.length?Math.max(...c):0;if(a){$('mca').value=a;st()&&(st().textContent=`נמצא סכום: ${nis(a)}. כדאי לבדוק`);$('mcw').focus()}else st()&&(st().textContent='לא מצאתי סכום. אפשר להקליד')}
+  catch(e){worker=null;st()&&(st().textContent='הקריאה לא הצליחה. אפשר להקליד')}});
+// ניקוי: היסטוריית קופה אחרי 3 חודשים, שעות לפני החודש הקודם
+let cleaned=false;
+function cleanup(){if(cleaned||!seen)return;cleaned=true;
+  const c3=new Date();c3.setMonth(c3.getMonth()-3);const cut=iso(c3);
+  for(const b of S.b.filter(b=>b.fin&&b.fin<cut)){S.c.filter(i=>i.b===b.id).forEach(i=>g_({op:'del',l:'c',id:i.id}));g_({op:'del',l:'b',id:b.id})}
+  const[py,pm]=PREVM(),keep=iso(new Date(py,pm,1));S.h.filter(x=>x.k&&x.k<keep).forEach(x=>g_({op:'del',l:'h',id:x.id}))}
+
+$('list').addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!busy_()){dirty=false;all()}},150));
+$('vme').addEventListener('focusout',()=>$('list').dispatchEvent(new Event('focusout')));
 $('tlist').addEventListener('focusout',()=>$('list').dispatchEvent(new Event('focusout')));
 $('login').addEventListener('cancel',e=>e.preventDefault());
 $('lf').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value.trim();if(!c)return;S.code=c;$('lerr').textContent='בודק…';$('lgo').disabled=true;sync().then(()=>{if($('login').open&&S.code)$('lerr').textContent='אין חיבור לגיליון. אפשר לנסות שוב.'})});
