@@ -189,6 +189,16 @@ nav button{position:relative;border-radius:0}nav b{position:absolute;top:6px;ins
 #rep,#adlg{width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto}#rep h2,#pay h2,#who h2,#adlg h2{font-size:21px;margin:0}
 #pay input,#adlg input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px;color:var(--ink);margin-top:4px}
 #adlg label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.own-r{background:light-dark(#dbe7f5,#24456f)!important;color:light-dark(#22558f,#cfe2fb)!important}.own-t{background:light-dark(#eadcf7,#4a3266)!important;color:light-dark(#6b3fa0,#e6d4fb)!important}.own-s{background:light-dark(#e8e5de,#3a3f48)!important;color:light-dark(#5d5b55,#cfccc4)!important}
+.own-r,.own-t,.own-s{margin-inline-start:6px;vertical-align:1px}
+.qsep{display:inline-block;width:1px;height:26px;background:var(--line);margin:0 12px;vertical-align:-4px}
+.qbox.hrs{background:light-dark(#fff,#16202f)}
+.hrs .qday>select,.hrs .qtm input{background:light-dark(#eef4fb,#22324b)!important;border-color:light-dark(#c9dbf0,#33476a)!important}
+.qtm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;align-items:center}
+.qdone{border:1px solid #2e8b57;color:#2e8b57;border-radius:12px;padding-inline:12px;font-weight:700;font-size:15px;min-height:42px}
+.qday.ok{background:light-dark(#eaf6ec,#1d3527);border-radius:10px;grid-template-columns:minmax(0,1fr) auto auto}
+.qv{color:#fff;background:#2e8b57;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.qedit{color:var(--link);font-weight:600;padding-inline:8px;font-size:15px}
 .chs{display:flex;flex-wrap:wrap;gap:6px}.chs button{border:1px solid var(--line);border-radius:12px;padding-inline:12px;font-size:15px;min-height:42px}.chs [aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b2b44;font-weight:700}
 </style>
 <div id="vh" hidden><header><div class="w"><h1 class="hi" id="hhi"></h1><div class="dt" id="hdt"></div></div></header>
@@ -427,7 +437,7 @@ function all(){draw();kdraw();tdraw();hdraw();medraw();show()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='me'){if(S.m==='me'&&S.ps){S.ps='';medraw()}else if(S.m!=='me'){S.mp=S.me||S.mp;S.ps='';medraw()}}if(S.m!==b.dataset.m){S.m=b.dataset.m;$('aw').hidden=S.m!=='s'||!S[S.l].some(i=>i.cart);show();save()}scrollTo(0,0)});
 // ---------- משימות ----------
 let topen=null;
-const trow=i=>`<li data-id="${esc(i.id)}"><div class="row"><div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.o?`<span class="tg">${esc(i.o)}</span>`:''}</div>
+const trow=i=>`<li data-id="${esc(i.id)}"><div class="row"><div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small><span class="tg own-${i.o==='רוני'?'r':i.o==='תמי'?'t':'s'}">${esc(i.o||'שנינו')}</span></div>
 <button class="pl" data-a="open" aria-expanded="${topen===i.id}" aria-label="פירוט: ${esc(i.n)}">+</button><button class="by" data-a="done">בוצע</button></div>
 ${topen===i.id?`<div class="ed"><input id="te" value="${esc(i.n)}" aria-label="שם המשימה"><input id="td" value="${esc(i.note)}" placeholder="פירוט, אם צריך" aria-label="פירוט"><select id="tc" aria-label="קטגוריה">${TCATS.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="to" aria-label="באחריות"><option value="">באחריות שנינו</option>${['רוני','תמי'].map(o=>`<option value="${o}" ${o===i.o?'selected':''}>באחריות ${o}</option>`).join('')}</select><div class="r"><button data-a="open">סיום</button></div></div>`:''}</li>`;
 function tdraw(){const L=S.t;L.forEach(i=>{if(!TCATS.includes(i.c))i.c=tguess(i.n)});
@@ -584,13 +594,13 @@ function hdraw(){
   const nx=[...S.p].filter(x=>x.due).sort((a,b)=>a.due<b.due?-1:1)[0],lf=nx?Math.round((day(nx.due)-day(TD()))/864e5):0;
   const mine=S.me?S.t.filter(x=>x.o===OWN[S.me]).length:0;
   $('htiles').innerHTML=`
-  <button class="qt wide" data-go="s"><h3>קניות</h3><div class="qbig">${n}<span>בסופר${S.u.length?` · ${S.u.length} דחוף`:''}${ord?` · ${ord} הוזמנו`:''}</span></div>
+  <button class="qt wide" data-go="s"><h3>קניות</h3><div class="qbig">${n}<span>בסופר</span><em class="qsep"></em>${S.u.length}<span>דחוף</span></div>${ord?`<div class="qsub">${ord} הוזמנו אונליין</div>`:''}
    ${n?`<div class="qbar" aria-hidden="true">${cats.filter(c=>C[c]).map(c=>`<i style="width:${C[c]/n*100}%;background:${CC[c]||'#999'}"></i>`).join('')}</div>
    <div class="qchips">${cats.filter(c=>C[c]).map(c=>`<span>${esc(c)} <b>${C[c]}</b></span>`).join('')}</div>`:'<div class="qsub">הרשימה ריקה</div>'}</button>
-  <button class="qt" data-go="p"><h3>חבילות</h3><div class="qbig">${S.p.length}<span>לאיסוף</span></div>
-   <div class="qsub">${nx?`${esc(nx.from||nx.place)} · ${lf<=1?`<b class="ql">${lf<0?'עבר המועד':lf===0?'היום אחרון':'עד מחר'}</b>`:'עד '+fm2(nx.due)}`:S.p.length?'':'אין מה לאסוף'}</div><div class="qsub">${S.w.length} בדרך</div></button>
+  <button class="qt" data-go="p"><h3>חבילות</h3><div class="qbig">${S.p.length}<span>לאיסוף</span></div><div class="qbig">${S.w.length}<span>בדרך</span></div>
+   ${nx&&lf<=1?`<div class="qsub"><b class="ql">${lf<0?'עבר מועד האיסוף':lf===0?'היום יום אחרון לאיסוף':'יש לאסוף עד מחר'}</b></div>`:''}</button>
   <button class="qt" data-go="t"><h3>משימות</h3><div class="qbig">${S.t.length}<span>פתוחות</span></div>
-   <div class="qsub">${S.me?mine?`${mine} באחריותך`:'אף אחת לא באחריותך':''}</div></button>`;
+   ${S.me?`<div class="qsub">${mine} באחריותך</div>`:''}<div class="qsub">${S.t.filter(x=>!x.o).length} באחריות משותפת</div></button>`;
 }
 $('htiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.m=b.dataset.go;$('aw').hidden=S.m!=='s'||!S[S.l].some(i=>i.cart&&!i.ord);show();save();scrollTo(0,0)});
 
@@ -605,11 +615,11 @@ const AUTO_OFF=['בחירה','חג'],DEF_R=['מחלה','בחירה','חופש','
 const NOWM=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()]},PREVM=()=>{const[y,m]=NOWM();return m?[y,m-1]:[y-1,11]};
 const mins=t=>{const[h,m]=String(t||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)};
 const offOf=e=>!!(e&&e.off),dur=e=>{if(!e||offOf(e))return 0;const a=mins(e.f),b=mins(e.t);if(a===null||b===null)return 0;let d=b-a;if(d<0)d+=1440;return d};
-const hm=n=>`${Math.floor(n/60)}:${pd(n%60)}`,has=e=>!!(e&&(e.f||e.t||e.r||e.off));
+const hm=n=>`${Math.floor(n/60)}:${pd(n%60)}`,has=e=>!!(e&&(e.f||e.t||e.r||e.off||e.ok));
 const HM=()=>Object.fromEntries(S.h.map(x=>[x.k,x]));
 function wdays(y,m){const o=[];for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const x=new Date(y,m,d);if(x.getDay()<5)o.push(iso(x))}return o}
 function hstat(y,m){const H=HM(),ds=wdays(y,m),T=TD();let h=0,w=0,miss=0;const R={};
-  for(const k of ds){const e=H[k],d=dur(e);if(d){h+=d;w++}if(e?.r)R[e.r]=(R[e.r]||0)+1;if(!has(e)&&k<T)miss++}return{ds,h,w,miss,R,H}}
+  for(const k of ds){const e=H[k],d=dur(e);if(d){h+=d;w++}if(e?.r)R[e.r]=(R[e.r]||0)+1;if(!e?.ok&&k<T)miss++}return{ds,h,w,miss,R,H}}
 const reasons=()=>S.r.length?S.r.map(x=>x.n):DEF_R;
 const leftB=b=>Math.round((+b.t-(+b.paid||0))*100)/100;
 let meYm=null;
@@ -636,14 +646,16 @@ function cashBox(){
   ${hist.length?`<details><summary>היסטוריה (${hist.length})</summary><ul class="ql">${hist.map(b=>`<li><div class="qn">${nis(+b.t)}<small>הוגש ב־${b.d?fm2(b.d):''} · התקבל ב־${fm2(b.fin)}${b.pays?` · ${esc(b.pays)}`:''}</small></div></li>`).join('')}</ul><p class="qsub">ההיסטוריה נמחקת אוטומטית אחרי 3 חודשים.</p></details>`:''}</div>`}
 function hoursBox(){
   const N=NOWM(),P=PREVM(),[y,m]=meYm||N,st=hstat(y,m),T=TD(),RS=reasons();
-  return`<div class="qbox"><h2>דיווח שעות</h2>
+  return`<div class="qbox hrs"><h2>דיווח שעות</h2>
   <div class="qmt" role="tablist">${[[N,'החודש','mnow'],[P,'חודש קודם','mprev']].map(([v,t,a])=>`<button role="tab" data-a="${a}" aria-selected="${v[0]===y&&v[1]===m}">${t}<small>${MON[v[1]]}</small></button>`).join('')}</div>
   <div class="qkpi"><div><b>${hm(st.h)}</b><span>שעות ב־${st.w} ימים</span></div><div><b>${st.miss||'✓'}</b><span>${st.miss?'ימים שעבר זמנם בלי דיווח':'אין ימים חסרים'}</span></div></div>
-  ${st.ds.map(k=>{const e=st.H[k]||{},x=day(k),d=dur(e),cls=k>T?'fut':k===T?'today':!has(e)?'miss':'';
-   return`<div class="qday ${cls}" data-k="${k}"><div class="qd">${DL[x.getDay()]} ${fm2(k)}<small>${cls==='miss'?'חסר':offOf(e)?'לא עבדה':d?hm(d)+' שע׳':k===T?'היום':''}</small></div>
+  ${st.ds.map(k=>{const e=st.H[k]||{},x=day(k),d=dur(e),ok=!!e.ok,cls=ok?'ok':k>T?'fut':k===T?'today':k<T?'miss':'';
+   const sum=offOf(e)?`לא עבדה${e.r?' · '+e.r:''}`:d?`${e.f}–${e.t} · ${hm(d)} שע׳${e.r?' · '+e.r:''}`:e.r||'';
+   if(ok)return`<div class="qday ok" data-k="${k}"><div class="qd">${DL[x.getDay()]} ${fm2(k)}<small>${esc(sum)}</small></div><span class="qv" role="img" aria-label="הושלם">✓</span><button class="qedit" data-a="edit">עריכה</button></div>`;
+   return`<div class="qday ${cls}" data-k="${k}"><div class="qd">${DL[x.getDay()]} ${fm2(k)}<small>${cls==='miss'?'חסר':k===T?'היום':d?hm(d)+' שע׳':''}</small></div>
    <button class="qoff" data-a="off" aria-pressed="${offOf(e)}">לא עבדה</button>
-   <select data-f="r" aria-label="סיבה ב־${fm2(k)}"><option value="">${d?'יום רגיל':'סיבה'}</option>${[...new Set([...RS,...(e.r?[e.r]:[])])].map(r=>`<option ${r===e.r?'selected':''}>${esc(r)}</option>`).join('')}</select>
-   ${offOf(e)?'':`<div class="qtm"><label>מ־<input type="time" data-f="f" value="${esc(e.f||'')}" aria-label="שעת התחלה ב־${fm2(k)}"></label><label>עד<input type="time" data-f="t" value="${esc(e.t||'')}" aria-label="שעת סיום ב־${fm2(k)}"></label></div>`}</div>`}).join('')}
+   <select data-f="r" aria-label="סוג היום ב־${fm2(k)}"><option value="">יום רגיל</option>${[...new Set([...RS,...(e.r?[e.r]:[])])].map(r=>`<option ${r===e.r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+   <div class="qtm">${offOf(e)?'<span></span><span></span>':`<input type="time" data-f="f" value="${esc(e.f||'')}" aria-label="משעה ב־${fm2(k)}"><input type="time" data-f="t" value="${esc(e.t||'')}" aria-label="עד שעה ב־${fm2(k)}">`}<button class="qdone" data-a="done">סיימתי</button></div></div>`}).join('')}
   <div class="qbtns"><button class="go" data-a="rep">הצגת סיכום</button></div>
   <p class="qsub">נשמרים החודש הנוכחי והחודש הקודם. חודש ישן יותר נמחק, אז כדאי להעתיק את הסיכום לפני כן.</p>
   <details><summary>עריכת רשימת הסיבות</summary><div class="qrs">${S.r.map(r=>`<span>${esc(r.n)}<button data-a="rdel" data-id="${esc(r.id)}" aria-label="הסרת ${esc(r.n)}">×</button></span>`).join('')}</div>
@@ -679,13 +691,15 @@ $('mepr').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'
   if(a==='mnow'||a==='mprev'){meYm=a==='mnow'?null:PREVM()}
   if(a==='rdel'){if(id)g_({op:'del',l:'r',id})}
   if(a==='rep'){report();return}
-  if(a==='off'){const k=b.closest('.qday').dataset.k;setDay(k,x=>{x.off=x.off?'':'כן';if(x.off){x.f=x.t=''}});return}
+  if(a==='off'){const k=b.closest('.qday').dataset.k;setDay(k,x=>{if(x.off){x.off='';x.ok=''}else{x.off='כן';x.f=x.t='';x.ok='כן'}});return}
+  if(a==='edit'){const k=b.closest('.qday').dataset.k;setDay(k,x=>{x.ok=''});return}
+  if(a==='done'){const k=b.closest('.qday').dataset.k,e=HM()[k]||{};if(!offOf(e)&&!(e.f&&e.t)){toast('צריך למלא משעה ועד שעה, או ללחוץ "לא עבדה"');return}setDay(k,x=>{x.ok='כן'});return}
   medraw();hdraw()});
-function setDay(k,fn){const cur=HM()[k],x={f:'',t:'',off:'',r:'',...(cur||{})};fn(x);const id=cur?.id||('H-'+k),f={f:x.f||'',t:x.t||'',off:x.off||'',r:x.r||''};
+function setDay(k,fn){const cur=HM()[k],x={f:'',t:'',off:'',r:'',ok:'',...(cur||{})};fn(x);const id=cur?.id||('H-'+k),f={f:x.f||'',t:x.t||'',off:x.off||'',r:x.r||'',ok:x.ok||''};
   if(!has(f)){if(cur)g_({op:'del',l:'h',id})}else if(cur)g_({op:'set',l:'h',id,...f});else g_({op:'add',l:'h',id,k,...f});
   medraw();hdraw();const el=$('mepr').querySelector(`[data-k="${k}"] [data-f="${document.activeElement?.dataset?.f||'r'}"]`);el?.focus()}
 $('mepr').addEventListener('change',e=>{const s=e.target.closest('.qday [data-f]');if(!s)return;const k=s.closest('.qday').dataset.k,f=s.dataset.f,v=s.value;
-  setDay(k,x=>{x[f]=v;if(f==='r'&&AUTO_OFF.includes(v)){x.off='כן';x.f=x.t=''}if((f==='f'||f==='t')&&v)x.off=''});
+  setDay(k,x=>{x[f]=v;if(f==='r'&&AUTO_OFF.includes(v)){x.off='כן';x.f=x.t='';x.ok='כן'}if(f==='r'&&!v){x.off='';x.ok=''}if((f==='f'||f==='t')&&v)x.off=''});
   $('mepr').querySelector(`[data-k="${k}"] [data-f="${f}"]`)?.focus()});
 $('payall').addEventListener('click',()=>{$('paya').value=leftB(payB)});
 $('payok').addEventListener('click',()=>{const a=Math.min(+$('paya').value,leftB(payB));if(!(a>0))return $('paya').focus();
