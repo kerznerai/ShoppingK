@@ -65,7 +65,7 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
 </style>
 <div class="w add"><form class="box" id="f" autocomplete="off">
   <div class="r"><input id="q" placeholder="מה צריך לקנות?" aria-label="שם המוצר" enterkeyhint="done"><button type="button" class="nt" id="nbtn" aria-expanded="false">+ הערה</button><button class="go">הוספה</button></div>
-  <div class="r" id="nrow" hidden><input id="n" placeholder="הערה, למשל: 2 יחידות, בלי סוכר" aria-label="הערה"></div>
+  <div class="r" id="nrow" hidden><input id="n" placeholder="הערה, למשל: 2 יחידות, בלי סוכר" aria-label="הערה"><label class="pk"><input type="checkbox" id="nk">הערה קבועה</label></div>
   <div id="sug" hidden></div>
 </form></div>
 <style>
@@ -190,6 +190,7 @@ nav button{position:relative;border-radius:0}nav b{position:absolute;top:6px;ins
 #pay input,#adlg input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px;color:var(--ink);margin-top:4px}
 #adlg label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
 .own-r{background:light-dark(#dbe7f5,#24456f)!important;color:light-dark(#22558f,#cfe2fb)!important}.own-t{background:light-dark(#eadcf7,#4a3266)!important;color:light-dark(#6b3fa0,#e6d4fb)!important}.own-s{background:light-dark(#e8e5de,#3a3f48)!important;color:light-dark(#5d5b55,#cfccc4)!important}
+.pk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);flex:none;padding-inline:8px;min-height:40px}.pk input{width:20px;height:20px;min-height:0!important;accent-color:#22558f}
 .own-r,.own-t,.own-s{margin-inline-start:6px;vertical-align:1px}
 .qsep{display:inline-block;width:1px;height:26px;background:var(--line);margin:0 12px;vertical-align:-4px}
 .qbox.hrs{background:light-dark(#fff,#16202f)}
@@ -268,7 +269,7 @@ async function sync(){
     if(r.err==='code'||r.err==='wait'){if(r.err==='code')S.code='';save();ask(r.err==='code'?'הסיסמה לא נכונה. אפשר לנסות שוב.':'היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד 6 שעות.')}
     else if(!r.ok)throw r.err;
     else{
-      S.Q.splice(0,fly);if(r.cat){S.learn=r.cat.map(p=>({n:p.n,c:cats.includes(p.c)?p.c:LAST}));first=false}
+      S.Q.splice(0,fly);if(r.cat){S.learn=r.cat.map(p=>({n:p.n,c:cats.includes(p.c)?p.c:LAST,note:p.note||''}));first=false}
       const fresh={};for(const k of LK)fresh[k]=r[k]||[];for(const k of['s','u'])for(const i of fresh[k])if(!cats.includes(i.c))i.c=guess(i.n);
       for(const o of S.Q)apply(fresh,{...o});
       const ch=!seen||LK.some(k=>JSON.stringify(fresh[k])!==JSON.stringify(S[k]));
@@ -292,7 +293,7 @@ const row=i=>`<li data-id="${esc(i.id)}" class="${i.ord?'o':i.cart?'c':''}"><div
 <div class="nm">${esc(i.n)}<small ${i.note?'':'hidden'}>${esc(i.note)}</small>${i.ord?`<span class="tg">הוזמן</span>`:''}</div>
 <button class="pl" data-a="open" aria-expanded="${open===i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">+</button>
 <button class="by" data-a="buy" aria-label="${i.ord?'הגיע':'קניתי'} ${esc(i.n)}">${i.ord?'הגיע':'קניתי'}</button></div>
-${open===i.id?`<div class="ed"><input id="en" data-a="note" value="${esc(i.note)}" placeholder="הערה, למשל: 2 יחידות" aria-label="הערה">
+${open===i.id?`<div class="ed"><input id="en" data-a="note" value="${esc(i.note)}" placeholder="הערה, למשל: 2 יחידות" aria-label="הערה"><label class="pk"><input type="checkbox" id="ek">לשמור כהערה קבועה${prods().find(p=>p.n===i.n)?.note?` <small>(עכשיו: ${esc(prods().find(p=>p.n===i.n).note)})</small>`:''}</label>
 <select id="ec" aria-label="מחלקה">${cats.map(c=>`<option ${c===i.c?'selected':''}>${esc(c)}</option>`).join('')}</select>
 <button class="oc1" data-a="ord" data-v="${i.ord?'':'כן'}" aria-pressed="${!!i.ord}">${i.ord?'✓ הוזמן אונליין':'הוזמן אונליין'}</button>
 <div class="r"><button data-a="move">העברה ל${S.l==='s'?'דחוף':'סופר'}</button><button data-a="open">סיום</button></div></div>`:''}</li>`;
@@ -311,16 +312,18 @@ function draw(){
 function toast(t,u){undo=u||null;$('tt').textContent=t;$('undo').hidden=!u;$('tw').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('tw').hidden=true,u?6000:2500)}
 const li=id=>[...document.querySelectorAll('#list li')].find(e=>e.dataset.id===id);
 function flash(id){const e=li(id);e?.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});e?.classList.add('fl')}
-function put(name,note){
+function setPerm(n,note,l){const k=prods().find(p=>p.n===n);if(k&&S.learn.includes(k))k.note=note;else S.learn.push({n,c:guess(n),note});push({op:'pn',l:l||S.l,id:nid(),n,note})}
+function put(name,note,keep){
   const n=norm(name);if(!n)return null;
   const L=S[S.l],d=L.find(i=>i.n===n);
-  if(d){if(note){d.note=note;push({op:'set',l:S.l,id:d.id,note})}return{i:d,dup:true}}
+  if(d){if(note){d.note=note;push({op:'set',l:S.l,id:d.id,note})}if(keep)setPerm(n,note);return{i:d,dup:true}}
+  const kn=prods().find(p=>p.n===n);if(!note&&kn?.note)note=kn.note;
   const i={id:'A-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,note:note||'',cart:false,c:guess(n)};
-  L.push(i);push({op:'add',l:S.l,...i});if(!prods().some(p=>p.n===n))S.learn.push({n,c:i.c});return{i};
+  L.push(i);push({op:'add',l:S.l,...i});if(!kn)S.learn.push({n,c:i.c,note:''});if(keep)setPerm(n,i.note);return{i};
 }
 function add(name){
-  const r=put(name,$('n').value.trim());if(!r)return $('q').focus();
-  $('q').value=$('n').value='';showNote(false);suggest();draw();flash(r.i.id);
+  const r=put(name,$('n').value.trim(),$('nk').checked);if(!r)return $('q').focus();
+  $('q').value=$('n').value='';$('nk').checked=false;showNote(false);suggest();draw();flash(r.i.id);
   toast(r.dup?`${r.i.n} כבר ברשימה`:`${r.i.n} נוסף לרשימה`);$('q').focus({preventScroll:true});
 }
 function buy(ids){
@@ -338,9 +341,9 @@ function suggest(){
   if(!q)hits=[];else{const P=prods(),a=P.filter(p=>p.n.startsWith(q)),b=P.filter(p=>!p.n.startsWith(q)&&p.n.split(' ').some(w=>w.startsWith(q)));
     hits=[...a,...b].sort((x,y)=>(y.n===q)-(x.n===q)).slice(0,6)}
   $('sug').hidden=!hits.length;
-  $('sug').innerHTML=hits.map((p,i)=>`<button type="button" data-i="${i}"><span>${esc(p.n)}</span><small>${esc(p.c)}</small></button>`).join('');
+  $('sug').innerHTML=hits.map((p,i)=>`<button type="button" data-i="${i}"><span>${esc(p.n)}</span><small>${p.note?esc(p.note)+' · ':''}${esc(p.c)}</small></button>`).join('');
 }
-function pick(i){const n=hits[i].n;if(!$('nrow').hidden&&!$('n').value.trim()){$('q').value=n;hits=[];$('sug').hidden=true;$('n').focus()}else add(n)}
+function pick(i){const n=hits[i].n;if(!$('nrow').hidden&&!$('n').value.trim()){$('q').value=n;$('n').value=hits[i].note||'';hits=[];$('sug').hidden=true;$('n').focus()}else add(n)}
 $('q').addEventListener('input',suggest);
 $('q').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];
   if(d&&hits.length){e.preventDefault();sel=(sel+d+hits.length)%hits.length;[...$('sug').children].forEach((b,i)=>b.classList.toggle('on',i===sel))}
@@ -359,7 +362,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'
   if(b.dataset.a==='move'){const t=other();push({op:'move',l:S.l,id:i.id});S[S.l]=L.filter(x=>x!==i);if(!S[t].some(x=>x.n===i.n))S[t].push({...i,cart:false});open=null;draw();toast(`${i.n} עבר לרשימת ${names[t]}`)}});
 $('list').addEventListener('input',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='eo'){i.ord=e.target.value.trim()||'אחר';push({op:'set',l:S.l,id:i.id,ord:i.ord});const t=e.target.closest('li').querySelector('.tg');if(t)t.textContent='הוזמן ב־'+(i.ord==='אחר'?'אונליין':i.ord);save()}if(i&&e.target.id==='en'){i.note=e.target.value;push({op:'set',l:S.l,id:i.id,note:i.note});const s=e.target.closest('li').querySelector('small');s.textContent=i.note;s.hidden=!i.note;save()}});
 $('list').addEventListener('keydown',e=>{if(e.target.id==='en'&&e.key==='Enter'){open=null;draw()}});
-$('list').addEventListener('change',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&e.target.id==='ec'){i.c=e.target.value;push({op:'set',l:S.l,id:i.id,c:i.c});S.learn=[{n:i.n,c:i.c},...S.learn.filter(p=>p.n!==i.n)];draw();flash(i.id)}});
+$('list').addEventListener('change',e=>{const i=S[S.l].find(x=>x.id===open);if(i&&(e.target.id==='ek'&&e.target.checked||e.target.id==='en'&&$('ek')?.checked)){setPerm(i.n,(i.note||'').trim());toast(i.note?'נשמרה כהערה קבועה':'ההערה הקבועה נמחקה')}if(i&&e.target.id==='ec'){i.c=e.target.value;push({op:'set',l:S.l,id:i.id,c:i.c});S.learn=[{n:i.n,c:i.c},...S.learn.filter(p=>p.n!==i.n)];draw();flash(i.id)}});
 $('all').addEventListener('click',()=>buy(S[S.l].filter(i=>i.cart&&!i.ord).map(i=>i.id)));
 $('undo').addEventListener('click',()=>{undo?.();$('tw').hidden=true});
 $('paste').addEventListener('click',()=>$('dlg').showModal());$('cls').addEventListener('click',()=>$('dlg').close());

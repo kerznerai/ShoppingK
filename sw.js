@@ -1,4 +1,4 @@
-const C='home-5',F=['./','config.js','manifest.webmanifest','icon-192.png'];
+const C='home-7',F=['./','config.js','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='share').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 async function share(r){
